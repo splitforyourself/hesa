@@ -93,12 +93,12 @@ function menu(){
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="setup()">👥 اللاعبين</button><button class="btn small gray" onclick="resetScores()">صفّر النقاط</button></div>
   <h2>اختار لعبة</h2>
   <div class="grid">
-   <div class="card c1" onclick="stopGame()"><div class="ic">⏱️</div><b>وقّف الثواني</b><small>الساعة بتختفي… وقّف عند الرقم</small></div>
-   <div class="card c2" onclick="lightning()"><div class="ic">⚡</div><b>برق</b><small>أسرع واحد يدوس لما الشاشة تخضرّ</small></div>
-   <div class="card c3" onclick="whoGame()"><div class="ic">🫵</div><b>مين فينا؟</b><small>صوّتوا سرّي على أغرب واحد</small></div>
-   <div class="card c5" onclick="picasso()"><div class="ic">🎨</div><b>بيكاسو</b><small>ارسم الكلمة والشلة تخمّن</small></div>
-   <div class="card c6" onclick="crime()"><div class="ic">🕵️</div><b>الجريمة</b><small>واحد بريء بس… مين هو؟</small></div>
-   <div class="card c4" onclick="uniqueGame()"><div class="ic">🎯</div><b>الرقم الوحيد</b><small>أصغر رقم محدّش اختاره غيرك</small></div>
+   <div class="card c1" onclick="stopGame()"><div class="ic">⏱️</div><b>فرمل يا أسطى</b><small>الساعة بتختفي… وقّف عند الرقم</small></div>
+   <div class="card c2" onclick="lightning()"><div class="ic">⚡</div><b>الصاروخ</b><small>أسرع واحد يدوس لما الشاشة تخضرّ</small></div>
+   <div class="card c3" onclick="whoGame()"><div class="ic">🫵</div><b>كشف المستور</b><small>صوّتوا سرّي على أغرب واحد</small></div>
+   <div class="card c5" onclick="picasso()"><div class="ic">🎨</div><b>خربشة</b><small>ارسم الكلمة والشلة تخمّن</small></div>
+   <div class="card c6" onclick="crime()"><div class="ic">🕵️</div><b>بريء يا باشا</b><small>واحد بريء بس… مين هو؟</small></div>
+   <div class="card c4" onclick="uniqueGame()"><div class="ic">🎯</div><b>الرقم الفلتة</b><small>أصغر رقم محدّش اختاره غيرك</small></div>
   </div>`;
 }
 function resetScores(){S=S.map(_=>0);bar()}
@@ -123,7 +123,7 @@ function stopRound(){
 }
 function stopTurn(){
   passScreen(G.p,`الجولة ${ar(G.r)}/${ar(G.R)} · هدفك: <b>${ar(G.target.toFixed(1))}</b> ثانية`,()=>{
-    app.innerHTML=hdr('وقّف الثواني')+`<div class="center"><p class="sub">وقّف عند</p><div class="big" style="color:#ffd166">${ar(G.target.toFixed(1))}</div><div class="big" id="clk">0.0</div><p class="sub" id="hint">العدّاد هيختفي بعد ٢ ثانية!</p><button class="btn" id="stp" style="font-size:30px;padding:30px">وقّف ✋</button></div>`;
+    app.innerHTML=hdr('فرمل يا أسطى')+`<div class="center"><p class="sub">وقّف عند</p><div class="big" style="color:#ffd166">${ar(G.target.toFixed(1))}</div><div class="big" id="clk">0.0</div><p class="sub" id="hint">العدّاد هيختفي بعد ٢ ثانية!</p><button class="btn" id="stp" style="font-size:30px;padding:30px">وقّف ✋</button></div>`;
     const t0=performance.now();
     const loop=()=>{const e=(performance.now()-t0)/1000;if(e<2)$('#clk').textContent=ar(e.toFixed(1));else{$('#clk').textContent='؟';$('#hint').textContent='دلوقتي حاسس بالوقت 😎'}raf=requestAnimationFrame(loop)};loop();
     $('#stp').onclick=()=>{cancelAnimationFrame(raf);const e=(performance.now()-t0)/1000;beep(500);vib();G.res[G.p]=e;G.p++;G.p<P.length?stopTurn():stopReveal()};
@@ -132,7 +132,7 @@ function stopTurn(){
 function stopReveal(){
   const d=G.res.map(e=>Math.abs(e-G.target));const m=Math.min(...d);
   const w=d.map((x,i)=>x===m?i:-1).filter(i=>i>=0);w.forEach(i=>S[i]++);bar();
-  app.innerHTML=hdr('وقّف الثواني')+`<h2>الهدف ${ar(G.target.toFixed(1))} ثانية</h2><div class="box">${G.res.map((e,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${ar(e.toFixed(2))} ث</span><span>${ar((e-G.target>=0?'+':'')+(e-G.target).toFixed(2))}</span>${w.includes(i)?'🏆':''}</div>`).join('')}</div>
+  app.innerHTML=hdr('فرمل يا أسطى')+`<h2>الهدف ${ar(G.target.toFixed(1))} ثانية</h2><div class="box">${G.res.map((e,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${ar(e.toFixed(2))} ث</span><span>${ar((e-G.target>=0?'+':'')+(e-G.target).toFixed(2))}</span>${w.includes(i)?'🏆':''}</div>`).join('')}</div>
   <button class="btn" onclick="stopRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`;
 }
 
@@ -142,7 +142,7 @@ function lRound(){
   clr();G.r++;if(G.r>G.R)return end('light');
   G.state='wait';G.locked=[];
   const n=P.length;
-  app.innerHTML=hdr('برق ⚡ جولة '+ar(G.r)+'/'+ar(G.R))+`<h2 id="msg">استنّوا… ماحدّش يلمس</h2><div id="race"></div>`;
+  app.innerHTML=hdr('الصاروخ ⚡ جولة '+ar(G.r)+'/'+ar(G.R))+`<h2 id="msg">استنّوا… ماحدّش يلمس</h2><div id="race"></div>`;
   const rows=n<=3?n:Math.ceil(n/2);let h='',k=0;
   if(n<=3){for(let i=0;i<n;i++)h+=`<div class="row">${z(i)}</div>`}
   else{h+=`<div class="row">${z(0)}${z(1)}</div><div class="row">${z(2)}${z(3)}${n==5?z(4):''}</div>`}
@@ -156,7 +156,7 @@ function lTap(i){
     if(G.locked.length>=P.length){clr();G.state='done';app.querySelector('#msg').textContent='الكل اتسرّع!';tm=setTimeout(lRound,1200)}
     return}
   if(G.state==='go'&&!G.locked.includes(i)){G.state='done';const t=Math.round(performance.now()-G.t0);add(i,1);beep(700);
-    app.innerHTML=hdr('برق ⚡')+`<div class="center win" style="margin-top:50px"><div style="font-size:70px">🏆</div>${pc(i)}<p class="big" style="font-size:44px">${ar(t)} ملّي ثانية</p><button class="btn" onclick="lRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button></div>`}
+    app.innerHTML=hdr('الصاروخ ⚡')+`<div class="center win" style="margin-top:50px"><div style="font-size:70px">🏆</div>${pc(i)}<p class="big" style="font-size:44px">${ar(t)} ملّي ثانية</p><button class="btn" onclick="lRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button></div>`}
 }
 
 /* ---------- 3: who among us ---------- */
@@ -165,14 +165,14 @@ function whoGame(){G={r:0,R:5,qs:[...Q].sort(()=>Math.random()-.5)};wRound()}
 function wRound(){G.r++;if(G.r>G.R)return end('who');G.q=G.qs[G.r-1];G.v=[];G.p=0;wTurn()}
 function wTurn(){
   passScreen(G.p,`السؤال رقم ${ar(G.r)}/${ar(G.R)} · صوّت في سرّية`,()=>{
-    app.innerHTML=hdr('مين فينا؟')+`<h2 style="margin:24px 0">${G.q}</h2><div class="opts">${P.map((p,i)=>`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="wVote(${i})">${p}</button>`).join('')}</div>`;
+    app.innerHTML=hdr('كشف المستور')+`<h2 style="margin:24px 0">${G.q}</h2><div class="opts">${P.map((p,i)=>`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="wVote(${i})">${p}</button>`).join('')}</div>`;
   });
 }
 function wVote(i){G.v[G.p]=i;G.p++;vib(30);G.p<P.length?wTurn():wReveal()}
 function wReveal(){
   const c=P.map(_=>0);G.v.forEach(i=>c[i]++);const m=Math.max(...c);
   P.forEach((_,i)=>{if(c[i]===m)S[i]++});bar();
-  app.innerHTML=hdr('مين فينا؟')+`<h2>${G.q}</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span>${c[i]===m?'👑':''}</div>`).join('')}</div><p class="sub">اللي أخد أكتر أصوات ياخد نقطة… وعليه يقول ليه الناس شايفاه كده 😄</p><button class="btn" onclick="wRound()">${G.r<G.R?'السؤال اللي بعده':'النتيجة'}</button>`;
+  app.innerHTML=hdr('كشف المستور')+`<h2>${G.q}</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span>${c[i]===m?'👑':''}</div>`).join('')}</div><p class="sub">اللي أخد أكتر أصوات ياخد نقطة… وعليه يقول ليه الناس شايفاه كده 😄</p><button class="btn" onclick="wRound()">${G.r<G.R?'السؤال اللي بعده':'النتيجة'}</button>`;
 }
 
 /* ---------- 4: unique number ---------- */
@@ -180,7 +180,7 @@ function uniqueGame(){G={r:0,R:3};uRound()}
 function uRound(){G.r++;if(G.r>G.R)return end('uni');G.pick=[];G.p=0;uTurn()}
 function uTurn(){
   passScreen(G.p,`الجولة ${ar(G.r)}/${ar(G.R)} · اختار رقم من ١ لـ ١٠ في سرّية`,()=>{
-    app.innerHTML=hdr('الرقم الوحيد')+`<h2 style="margin:20px 0">اختار رقمك</h2><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<button class="btn" onclick="uPick(${k})">${ar(k)}</button>`).join('')}</div><p class="sub" style="margin-top:16px">أصغر رقم محدّش اختاره غيرك بياخد نقطتين</p>`;
+    app.innerHTML=hdr('الرقم الفلتة')+`<h2 style="margin:20px 0">اختار رقمك</h2><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<button class="btn" onclick="uPick(${k})">${ar(k)}</button>`).join('')}</div><p class="sub" style="margin-top:16px">أصغر رقم محدّش اختاره غيرك بياخد نقطتين</p>`;
   });
 }
 function uPick(k){G.pick[G.p]=k;G.p++;vib(30);G.p<P.length?uTurn():uReveal()}
@@ -188,7 +188,7 @@ function uReveal(){
   const cnt={};G.pick.forEach(k=>cnt[k]=(cnt[k]||0)+1);
   const u=Object.keys(cnt).filter(k=>cnt[k]===1).map(Number).sort((a,b)=>a-b);
   const w=u.length?G.pick.indexOf(u[0]):-1;if(w>=0)add(w,2);
-  app.innerHTML=hdr('الرقم الوحيد')+`<h2>${w>=0?'الفايز':'مفيش رقم وحيد!'}</h2><div class="box">${G.pick.map((k,i)=>`<div class="pl">${pc(i)}<b style="margin-right:auto;font-size:26px">${ar(k)}</b>${cnt[k]>1?'💥 اتكرّر':''}${i===w?'🏆 +٢':''}</div>`).join('')}</div><button class="btn" onclick="uRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`;
+  app.innerHTML=hdr('الرقم الفلتة')+`<h2>${w>=0?'الفايز':'مفيش رقم وحيد!'}</h2><div class="box">${G.pick.map((k,i)=>`<div class="pl">${pc(i)}<b style="margin-right:auto;font-size:26px">${ar(k)}</b>${cnt[k]>1?'💥 اتكرّر':''}${i===w?'🏆 +٢':''}</div>`).join('')}</div><button class="btn" onclick="uRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`;
 }
 
 
@@ -202,7 +202,7 @@ function pRound(){G.r++;if(G.r>G.R)return end('pic');G.d=G.r-1;G.w=G.ws[G.r-1];
   });
 }
 function pDraw(){
-  app.innerHTML=hdr('بيكاسو 🎨')+`<div class="center"><div class="big" style="font-size:40px;margin:2px" id="tt">٦٠</div></div><canvas id="cv"></canvas><button class="btn gray" onclick="pClear()">مسح</button><button class="btn" onclick="pEnd()">اتخمّنت! ✅</button>`;
+  app.innerHTML=hdr('خربشة 🎨')+`<div class="center"><div class="big" style="font-size:40px;margin:2px" id="tt">٦٠</div></div><canvas id="cv"></canvas><button class="btn gray" onclick="pClear()">مسح</button><button class="btn" onclick="pEnd()">اتخمّنت! ✅</button>`;
   const c=$('#cv');c.width=c.clientWidth*2;c.height=680;const x=c.getContext('2d');x.lineWidth=7;x.lineCap='round';x.strokeStyle=COLORS[G.d];
   let dr=false;const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
   c.onpointerdown=e=>{dr=true;const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b);x.stroke();c.setPointerCapture(e.pointerId)};
@@ -212,7 +212,7 @@ function pDraw(){
 }
 function pClear(){G.cx.clearRect(0,0,9999,9999)}
 function pEnd(){clr();
-  app.innerHTML=hdr('بيكاسو 🎨')+`<h2>الكلمة كانت: ${G.w}</h2><p class="sub">مين خمّن صح؟</p><div class="opts">${P.map((p,i)=>i===G.d?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="pWin(${i})">${p}</button>`).join('')}</div><button class="btn gray" onclick="pWin(-1)">محدّش خمّن</button>`}
+  app.innerHTML=hdr('خربشة 🎨')+`<h2>الكلمة كانت: ${G.w}</h2><p class="sub">مين خمّن صح؟</p><div class="opts">${P.map((p,i)=>i===G.d?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="pWin(${i})">${p}</button>`).join('')}</div><button class="btn gray" onclick="pWin(-1)">محدّش خمّن</button>`}
 function pWin(i){if(i>=0){add(i,1);add(G.d,1)}pRound()}
 
 /* ---------- 6: crime ---------- */
@@ -230,20 +230,20 @@ function cShow(){
 }
 function cTalk(){
   const o=[...Array(P.length).keys()].sort(()=>Math.random()-.5);
-  app.innerHTML=hdr('الجريمة 🕵️')+`<h2>التحقيق</h2><div class="box"><p>كل واحد بالدور يقول <b>جملة واحدة</b> عن الجريمة (من غير ما يقول السلاح أو المكان). بعدين يسألوا بعض أسئلة.</p><p>ترتيب الكلام:</p>${o.map((i,k)=>`<div class="pl"><b>${ar(k+1)}</b>${pc(i)}</div>`).join('')}</div><p class="sub">البريء محتاج يبان إنه عارف… والعصابة محتاجة تكشفه!</p><button class="btn" onclick="G.p=0;cVote()">نصوّت</button>`;
+  app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>التحقيق</h2><div class="box"><p>كل واحد بالدور يقول <b>جملة واحدة</b> عن الجريمة (من غير ما يقول السلاح أو المكان). بعدين يسألوا بعض أسئلة.</p><p>ترتيب الكلام:</p>${o.map((i,k)=>`<div class="pl"><b>${ar(k+1)}</b>${pc(i)}</div>`).join('')}</div><p class="sub">البريء محتاج يبان إنه عارف… والعصابة محتاجة تكشفه!</p><button class="btn" onclick="G.p=0;cVote()">نصوّت</button>`;
 }
 function cVote(){
   passScreen(G.p,'مين البريء في رأيك؟ صوّت في سرّية',()=>{
-    app.innerHTML=hdr('الجريمة 🕵️')+`<h2 style="margin:20px 0">مين البريء؟</h2><div class="opts">${P.map((p,i)=>i===G.p?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="cV(${i})">${p}</button>`).join('')}</div>`})}
+    app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2 style="margin:20px 0">مين البريء؟</h2><div class="opts">${P.map((p,i)=>i===G.p?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="cV(${i})">${p}</button>`).join('')}</div>`})}
 function cV(i){G.v.push(i);G.p++;G.p<P.length?cVote():cReveal()}
 function cReveal(){
   const c=P.map(_=>0);G.v.forEach(i=>c[i]++);const m=Math.max(...c);
   const top=c.map((x,i)=>x===m?i:-1).filter(i=>i>=0);const caught=top.length===1&&top[0]===G.inn;
   if(caught){P.forEach((_,i)=>{if(i!==G.inn)S[i]++})}else add(G.inn,3);bar();
   const opts=[G.wp,...WP.filter(w=>w!==G.wp).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);G.opts=opts;
-  app.innerHTML=hdr('الجريمة 🕵️')+`<h2>البريء كان: ${P[G.inn]} 😇</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span></div>`).join('')}</div><p class="center"><b>${caught?'العصابة كشفته! +١ لكل واحد منهم':'البريء نجا! +٣ ليه'}</b></p>${caught?`<div class="box"><p class="center">فرصة أخيرة لـ ${P[G.inn]}: خمّن السلاح (+٢)</p><div class="opts">${opts.map(w=>`<button class="btn alt" onclick="cGuess('${w}')">${w}</button>`).join('')}</div></div>`:`<button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}`;
+  app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>البريء كان: ${P[G.inn]} 😇</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span></div>`).join('')}</div><p class="center"><b>${caught?'العصابة كشفته! +١ لكل واحد منهم':'البريء نجا! +٣ ليه'}</b></p>${caught?`<div class="box"><p class="center">فرصة أخيرة لـ ${P[G.inn]}: خمّن السلاح (+٢)</p><div class="opts">${opts.map(w=>`<button class="btn alt" onclick="cGuess('${w}')">${w}</button>`).join('')}</div></div>`:`<button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}`;
 }
-function cGuess(w){const ok=w===G.wp;if(ok)add(G.inn,2);app.innerHTML=hdr('الجريمة 🕵️')+`<h2>${ok?'صح! +٢ للبريء 🎉':'غلط! السلاح كان '+G.wp}</h2><button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}
+function cGuess(w){const ok=w===G.wp;if(ok)add(G.inn,2);app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>${ok?'صح! +٢ للبريء 🎉':'غلط! السلاح كان '+G.wp}</h2><button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}
 
 /* ---------- end ---------- */
 function end(m){
