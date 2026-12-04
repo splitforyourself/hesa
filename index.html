@@ -86,6 +86,8 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .ends{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin:2px 4px;direction:ltr}
 .meta{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:6px}
+.owner{margin:20px 0 6px;text-align:center;font-weight:700;font-size:15px;opacity:.95}
+.owner a{color:#ffd166;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .dico{display:inline-flex;flex-direction:column;width:36px;background:#f7f4ec;border-radius:8px;padding:3px;box-shadow:0 4px 9px #0007,inset 0 0 0 1px #00000022;direction:ltr}
 .dico .half{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:22px}
 .dico .half i{width:6px;height:6px;border-radius:50%;background:#151515;display:block;margin:auto;visibility:hidden}
@@ -121,7 +123,8 @@ function setup(){
   <div class="box"><b>كام لاعب؟</b>
   <div class="opts" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${[2,3,4,5].map(k=>`<button class="btn small ${k==n?'':'gray'}" style="margin:0;width:100%" onclick="localStorage.hysa_n=${k};setup()">${ar(k)}</button>`).join('')}</div></div>
   <div class="box">${Array.from({length:n},(_,i)=>`<div class="pl"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span><input class="nm" id="n${i}" maxlength="10" placeholder="لاعب ${ar(i+1)}" value="${saved[i]||''}"></div>`).join('')}</div>
-  <button class="btn" onclick="start(${n})">يلا نلعب ▶</button>`;
+  <button class="btn" onclick="start(${n})">يلا نلعب ▶</button>
+  <p class="owner">المالك: <a href="https://www.instagram.com/kaporya_1" target="_blank" rel="noopener">kaporya_1 على إنستجرام</a></p>`;
 }
 function start(n){
   P=[];for(let i=0;i<n;i++){P.push(($('#n'+i).value||'').trim()||'لاعب '+ar(i+1))}
@@ -139,7 +142,8 @@ function menu(){
    <div class="card c3" onclick="dominoes()"><div class="ic" style="top:6px;font-size:0"><span class="dico">${halfHTML(5)}<span class="line"></span>${halfHTML(3)}</span></div><b>دومينو</b><small>٢ لـ ٤ لاعبين على موبايل واحد</small></div>
    <div class="card c4" onclick="uniqueGame()"><div class="ic">🎯</div><b>الرقم الفلتة</b><small>أصغر رقم محدّش اختاره غيرك</small></div>
   </div>
-  <p class="sub" style="margin-top:16px;font-size:13px">النقط بتتجمع على الشريط تحت 👇</p>`;
+  <p class="sub" style="margin-top:16px;font-size:13px">النقط بتتجمع على الشريط تحت 👇</p>
+  <p class="owner">المالك: <a href="https://www.instagram.com/kaporya_1" target="_blank" rel="noopener">kaporya_1 على إنستجرام</a></p>`;
 }
 function resetScores(){S=S.map(_=>0);bar()}
 function ranking(title){
