@@ -10,8 +10,9 @@
 html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:#1b1060;overflow-x:hidden}
 body{background:linear-gradient(160deg,#2a0f7a,#7a1070 60%,#b0145a);background-attachment:fixed;min-height:100vh}
 #app{max-width:480px;margin:0 auto;padding:14px 14px 90px;min-height:100vh;display:flex;flex-direction:column}
-h1{font-size:48px;text-shadow:0 4px 0 #0006,0 0 24px #ff8a00aa;letter-spacing:1px;font-size:48px;margin:6px 0 2px;text-align:center}
+h1{font-size:48px;text-shadow:0 4px 0 #0006,0 0 24px #ff8a00aa;letter-spacing:1px;margin:6px 0 2px;text-align:center}
 h2{font-size:24px;margin:8px 0;text-align:center}
+h3{font-size:19px;margin:10px 0 6px}
 .sub{text-align:center;opacity:.8;margin:0 0 14px}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:20px;font-weight:700;color:#fff;background:#ff8a00;box-shadow:0 5px 0 #a85600;margin:10px 0;cursor:pointer;font-family:inherit}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a85600}
@@ -27,9 +28,6 @@ h2{font-size:24px;margin:8px 0;text-align:center}
 .c2{background:radial-gradient(circle at 50% 30%,#fde047,#16a34a)}
 .c3{background:radial-gradient(circle at 50% 30%,#f9a8d4,#7c3aed)}
 .c4{background:radial-gradient(circle at 50% 30%,#67e8f9,#1d4ed8)}
-.c5{background:radial-gradient(circle at 50% 30%,#fda4af,#be123c)}
-.c6{background:radial-gradient(circle at 50% 30%,#a8a29e,#1c1917)}
-#cv{background:#fff;border-radius:16px;width:100%;height:340px;touch-action:none;display:block}
 .box{background:#00000040;border-radius:18px;padding:14px;margin:8px 0}
 .pl{display:flex;gap:8px;align-items:center;margin:8px 0}
 .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff}
@@ -44,32 +42,69 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .nums .btn{padding:14px 0;margin:0;font-size:22px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts .btn{margin:0}
-.zone{flex:1;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;border:3px solid #fff;border-radius:18px;margin:5px;touch-action:manipulation}
-#race{display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:340px}
-.row{display:flex;flex:1}
-.go{background:#16a34a!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .win{animation:pop .5s}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-.back{position:absolute;top:10px;right:12px}
-.top{display:flex;justify-content:space-between;align-items:center}
+/* --- case files --- */
+.case{border-radius:20px;padding:14px;margin:10px 0;background:linear-gradient(150deg,#2b1a5e,#3a1352);border:1px solid #ffffff26;box-shadow:0 5px 16px #0006;cursor:pointer}
+.case .ttl{font-size:22px;font-weight:800;margin-bottom:4px}
+.case .teaser{font-size:14px;opacity:.85;line-height:1.6;margin-bottom:10px}
+.badgeRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.tag{background:#ffffff1f;border-radius:10px;padding:3px 9px;font-size:12px}
+.diff{display:inline-block;font-size:12px;padding:3px 11px;border-radius:12px;font-weight:800}
+.diff.easy{background:#22c55e2e;color:#86efac;border:1px solid #22c55e80}
+.diff.mid{background:#eab3082e;color:#fde047;border:1px solid #eab30880}
+.diff.hard{background:#ef44442e;color:#fca5a5;border:1px solid #ef444480}
+.newTag{background:#22c55e;color:#062a12;font-size:11px;padding:2px 9px;border-radius:10px;font-weight:800}
+.story{line-height:1.95;font-size:16px;opacity:.96;margin:6px 0}
+.secret{background:#00000055;border:1px dashed #ffffff4d;border-radius:16px;padding:14px;margin:14px 0;font-size:17px;line-height:1.85}
+.clue{background:#ffffff14;border-right:5px solid #ff8a00;border-radius:12px;padding:12px;margin:10px 0;font-size:16px;line-height:1.75}
+.clue b{color:#ffd166}
+.locked{background:#ffffff0d;border-right:5px solid #ffffff26;border-radius:12px;padding:12px;margin:10px 0;opacity:.45;font-size:15px}
+.hintbox{display:flex;gap:10px;background:#00000045;border:1px solid #ffffff26;border-radius:18px;padding:12px;margin:8px 0;font-size:15px;line-height:1.7}
+.hintbox .ic{font-size:26px;flex:none}
+/* --- fuse --- */
+.fusebtn{width:220px;height:220px;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;text-align:center;background:radial-gradient(circle at 50% 35%,#f97316,#991b1b);box-shadow:0 10px 0 #5b0f0f,0 0 40px #ff8a0055;cursor:pointer;border:4px solid #ffd16655;touch-action:none}
+.fusebtn.hot{background:radial-gradient(circle at 50% 35%,#fde047,#dc2626);box-shadow:0 6px 0 #5b0f0f,0 0 60px #fde04788}
+.fusebtn:active{transform:translateY(4px)}
+.seg{display:flex;gap:8px}
+.seg .btn{flex:1;margin:0;padding:12px 0;font-size:18px}
+.seg .btn.off{background:#ffffff1f;box-shadow:none;opacity:.6}
+/* --- dominoes --- */
+.board{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;background:#00000038;border-radius:16px;padding:10px;min-height:96px;margin:8px 0;direction:ltr}
+.dt{background:#fff;color:#1b1060;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;box-shadow:0 3px 7px #0007;border:2px solid #fff;width:50px;padding:5px 0}
+.dt .sep{height:2px;width:70%;background:#1b1060;opacity:.35;margin:3px 0}
+.dt.h{flex-direction:row;width:auto;padding:6px 9px;gap:6px}
+.dt.h .sep{height:70%;width:2px;margin:0 2px}
+.dt.sel{outline:3px solid #ff8a00;transform:translateY(-5px)}
+.dt.dis{opacity:.3}
+.dt.play{cursor:pointer}
+.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.ends{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin:2px 4px;direction:ltr}
+.meta{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:6px}
+.dico{display:inline-flex;flex-direction:column;width:36px;height:50px;background:#fff;border-radius:9px;color:#1b1060;font-weight:800;font-size:16px;box-shadow:0 4px 9px #0007}
+.dico span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px}
+.dico .sp{flex:0;height:2px;background:#1b1060;opacity:.35;margin:0 7px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="bar" id="bar"></div>
 <script>
-const COLORS=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7'];
-const EMO=['🔴','🔵','🟢','🟡','🟣'];
+const COLORS=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#06b6d4'];
+const EMO=['🔴','🔵','🟢','🟡','🟣','🟦'];
 let P=[],S=[],G=null,tm=null,raf=null;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 function ar(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
-function clr(){clearTimeout(tm);cancelAnimationFrame(raf);tm=null}
+function clr(){clearTimeout(tm);cancelAnimationFrame(raf);tm=null;raf=null}
 function beep(f=600,d=.12){try{const a=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+d)}catch(e){}}
 function vib(n=40){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
-function bar(){ $('#bar').innerHTML=P.length&&S.length?P.map((p,i)=>`<div class="chip" style="background:${COLORS[i]}">${p}<b>${ar(S[i])}</b></div>`).join(''):''}
+function bar(){ $('#bar').innerHTML=P.length&&S.length?P.map((p,i)=>`<div class="chip" style="background:${COLORS[i%COLORS.length]}">${p}<b>${ar(S[i])}</b></div>`).join(''):''}
 function add(i,n){S[i]+=n;bar()}
-function pc(i){return `<span class="pill" style="background:${COLORS[i]}">${P[i]}</span>`}
+function pc(i){return `<span class="pill" style="background:${COLORS[i%COLORS.length]}">${P[i]}</span>`}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function hdr(t){return `<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b style="font-size:17px">${t}</b></div>`}
 
 /* ---------- setup ---------- */
 function setup(){
@@ -79,7 +114,7 @@ function setup(){
   app.innerHTML=`<h1>🎉 هيصة</h1><p class="sub">ألعاب الشلة على موبايل واحد</p>
   <div class="box"><b>كام لاعب؟</b>
   <div class="opts" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${[2,3,4,5].map(k=>`<button class="btn small ${k==n?'':'gray'}" style="margin:0;width:100%" onclick="localStorage.hysa_n=${k};setup()">${ar(k)}</button>`).join('')}</div></div>
-  <div class="box">${Array.from({length:n},(_,i)=>`<div class="pl"><span class="dot" style="background:${COLORS[i]}"></span><input class="nm" id="n${i}" maxlength="10" placeholder="لاعب ${ar(i+1)}" value="${saved[i]||''}"></div>`).join('')}</div>
+  <div class="box">${Array.from({length:n},(_,i)=>`<div class="pl"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span><input class="nm" id="n${i}" maxlength="10" placeholder="لاعب ${ar(i+1)}" value="${saved[i]||''}"></div>`).join('')}</div>
   <button class="btn" onclick="start(${n})">يلا نلعب ▶</button>`;
 }
 function start(n){
@@ -93,16 +128,14 @@ function menu(){
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="setup()">👥 اللاعبين</button><button class="btn small gray" onclick="resetScores()">صفّر النقاط</button></div>
   <h2>اختار لعبة</h2>
   <div class="grid">
-   <div class="card c1" onclick="stopGame()"><div class="ic">⏱️</div><b>فرمل يا أسطى</b><small>الساعة بتختفي… وقّف عند الرقم</small></div>
-   <div class="card c2" onclick="lightning()"><div class="ic">⚡</div><b>الصاروخ</b><small>أسرع واحد يدوس لما الشاشة تخضرّ</small></div>
-   <div class="card c3" onclick="whoGame()"><div class="ic">🫵</div><b>كشف المستور</b><small>صوّتوا سرّي على أغرب واحد</small></div>
-   <div class="card c5" onclick="picasso()"><div class="ic">🎨</div><b>خربشة</b><small>ارسم الكلمة والشلة تخمّن</small></div>
-   <div class="card c6" onclick="crime()"><div class="ic">🕵️</div><b>بريء يا باشا</b><small>واحد بريء بس… مين هو؟</small></div>
+   <div class="card c1" onclick="caseList()"><div class="ic">🗂️</div><b>ملف سري</b><small>قضية… أدلة… ومين المجرم؟</small></div>
+   <div class="card c2" onclick="fuseGame()"><div class="ic">🧨</div><b>الفتيل</b><small>امسك وكمّل… واعرف تسيب امتى</small></div>
+   <div class="card c3" onclick="dominoes()"><div class="ic" style="top:6px;font-size:0"><span class="dico"><span>٥</span><span class="sp"></span><span>٣</span></span></div><b>دومينو</b><small>٢ لـ ٤ لاعبين على موبايل واحد</small></div>
    <div class="card c4" onclick="uniqueGame()"><div class="ic">🎯</div><b>الرقم الفلتة</b><small>أصغر رقم محدّش اختاره غيرك</small></div>
-  </div>`;
+  </div>
+  <p class="sub" style="margin-top:16px;font-size:13px">النقط بتتجمع على الشريط تحت 👇</p>`;
 }
 function resetScores(){S=S.map(_=>0);bar()}
-function hdr(t){return `<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>${t}</b></div>`}
 function ranking(title){
   const o=P.map((p,i)=>i).sort((a,b)=>S[b]-S[a]);
   return `<h2>${title}</h2><div class="box">${o.map((i,k)=>`<div class="pl"><span style="font-size:24px">${['🥇','🥈','🥉','4️⃣','5️⃣'][k]}</span>${pc(i)}<b style="margin-right:auto;font-size:24px">${ar(S[i])}</b></div>`).join('')}</div>`;
@@ -112,70 +145,7 @@ function passScreen(i,msg,cb){
   $('#go').onclick=cb;
 }
 
-/* ---------- 1: stop the seconds ---------- */
-function stopGame(){
-  G={r:0,R:3,t:0};stopRound();
-}
-function stopRound(){
-  G.r++;G.target=(5+Math.floor(Math.random()*50)/10);G.res=[];G.p=0;
-  if(G.r>G.R){return end('stop')}
-  stopTurn();
-}
-function stopTurn(){
-  passScreen(G.p,`الجولة ${ar(G.r)}/${ar(G.R)} · هدفك: <b>${ar(G.target.toFixed(1))}</b> ثانية`,()=>{
-    app.innerHTML=hdr('فرمل يا أسطى')+`<div class="center"><p class="sub">وقّف عند</p><div class="big" style="color:#ffd166">${ar(G.target.toFixed(1))}</div><div class="big" id="clk">0.0</div><p class="sub" id="hint">العدّاد هيختفي بعد ٢ ثانية!</p><button class="btn" id="stp" style="font-size:30px;padding:30px">وقّف ✋</button></div>`;
-    const t0=performance.now();
-    const loop=()=>{const e=(performance.now()-t0)/1000;if(e<2)$('#clk').textContent=ar(e.toFixed(1));else{$('#clk').textContent='؟';$('#hint').textContent='دلوقتي حاسس بالوقت 😎'}raf=requestAnimationFrame(loop)};loop();
-    $('#stp').onclick=()=>{cancelAnimationFrame(raf);const e=(performance.now()-t0)/1000;beep(500);vib();G.res[G.p]=e;G.p++;G.p<P.length?stopTurn():stopReveal()};
-  });
-}
-function stopReveal(){
-  const d=G.res.map(e=>Math.abs(e-G.target));const m=Math.min(...d);
-  const w=d.map((x,i)=>x===m?i:-1).filter(i=>i>=0);w.forEach(i=>S[i]++);bar();
-  app.innerHTML=hdr('فرمل يا أسطى')+`<h2>الهدف ${ar(G.target.toFixed(1))} ثانية</h2><div class="box">${G.res.map((e,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${ar(e.toFixed(2))} ث</span><span>${ar((e-G.target>=0?'+':'')+(e-G.target).toFixed(2))}</span>${w.includes(i)?'🏆':''}</div>`).join('')}</div>
-  <button class="btn" onclick="stopRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`;
-}
-
-/* ---------- 2: lightning ---------- */
-function lightning(){G={r:0,R:5};lRound()}
-function lRound(){
-  clr();G.r++;if(G.r>G.R)return end('light');
-  G.state='wait';G.locked=[];
-  const n=P.length;
-  app.innerHTML=hdr('الصاروخ ⚡ جولة '+ar(G.r)+'/'+ar(G.R))+`<h2 id="msg">استنّوا… ماحدّش يلمس</h2><div id="race"></div>`;
-  const rows=n<=3?n:Math.ceil(n/2);let h='',k=0;
-  if(n<=3){for(let i=0;i<n;i++)h+=`<div class="row">${z(i)}</div>`}
-  else{h+=`<div class="row">${z(0)}${z(1)}</div><div class="row">${z(2)}${z(3)}${n==5?z(4):''}</div>`}
-  $('#race').innerHTML=h;
-  tm=setTimeout(()=>{G.state='go';G.t0=performance.now();$('#msg').textContent='دوس دلوقتي!!!';$('#msg').style.color='#86efac';document.querySelectorAll('.zone').forEach(e=>e.classList.add('go'));beep(900,.2);vib(80)},2000+Math.random()*3500);
-}
-function z(i){return `<div class="zone" data-i="${i}" style="background:${COLORS[i]}" onpointerdown="lTap(${i})">${P[i]}</div>`}
-function lTap(i){
-  if(G.state==='wait'){ if(G.locked.includes(i))return;G.locked.push(i);add(i,-1);vib(200);beep(200,.3);
-    const e=document.querySelector(`.zone[data-i="${i}"]`);e.style.opacity=.3;e.textContent=P[i]+' ❌ بدري';
-    if(G.locked.length>=P.length){clr();G.state='done';app.querySelector('#msg').textContent='الكل اتسرّع!';tm=setTimeout(lRound,1200)}
-    return}
-  if(G.state==='go'&&!G.locked.includes(i)){G.state='done';const t=Math.round(performance.now()-G.t0);add(i,1);beep(700);
-    app.innerHTML=hdr('الصاروخ ⚡')+`<div class="center win" style="margin-top:50px"><div style="font-size:70px">🏆</div>${pc(i)}<p class="big" style="font-size:44px">${ar(t)} ملّي ثانية</p><button class="btn" onclick="lRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button></div>`}
-}
-
-/* ---------- 3: who among us ---------- */
-const Q=['مين فينا أكتر واحد هيتأخر على معاده؟','مين فينا هيبقى مليونير الأول؟','مين فينا أكتر واحد بينسى أسماء الناس؟','مين فينا لو اتحبس في جزيرة هيتصرّف أحسن؟','مين فينا أكتر واحد بياكل كتير؟','مين فينا أكتر واحد بيضحك على نكتة نفسه؟','مين فينا هيبقى مشهور على السوشيال ميديا؟','مين فينا أكتر واحد بيسهر للفجر؟','مين فينا أحسن واحد في الطبخ؟','مين فينا أكتر واحد بيرد متأخر على الرسايل؟','مين فينا هيهرب أول واحد في فيلم رعب؟','مين فينا أكتر واحد بيتخانق على أي حاجة؟','مين فينا هيتجوّز الأول؟','مين فينا أكتر واحد بيغيّر رأيه؟','مين فينا أحسن واحد يحافظ على سرّ؟','مين فينا أكتر واحد مرتّب؟','مين فينا هيقدر يعيش من غير موبايل أسبوع؟','مين فينا أكتر واحد بيتأثر وهو بيتفرّج على فيلم؟','مين فينا الأكرم في الشلة؟','مين فينا هيكسب لو دخلنا مسابقة غنا؟'];
-function whoGame(){G={r:0,R:5,qs:[...Q].sort(()=>Math.random()-.5)};wRound()}
-function wRound(){G.r++;if(G.r>G.R)return end('who');G.q=G.qs[G.r-1];G.v=[];G.p=0;wTurn()}
-function wTurn(){
-  passScreen(G.p,`السؤال رقم ${ar(G.r)}/${ar(G.R)} · صوّت في سرّية`,()=>{
-    app.innerHTML=hdr('كشف المستور')+`<h2 style="margin:24px 0">${G.q}</h2><div class="opts">${P.map((p,i)=>`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="wVote(${i})">${p}</button>`).join('')}</div>`;
-  });
-}
-function wVote(i){G.v[G.p]=i;G.p++;vib(30);G.p<P.length?wTurn():wReveal()}
-function wReveal(){
-  const c=P.map(_=>0);G.v.forEach(i=>c[i]++);const m=Math.max(...c);
-  P.forEach((_,i)=>{if(c[i]===m)S[i]++});bar();
-  app.innerHTML=hdr('كشف المستور')+`<h2>${G.q}</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span>${c[i]===m?'👑':''}</div>`).join('')}</div><p class="sub">اللي أخد أكتر أصوات ياخد نقطة… وعليه يقول ليه الناس شايفاه كده 😄</p><button class="btn" onclick="wRound()">${G.r<G.R?'السؤال اللي بعده':'النتيجة'}</button>`;
-}
-
-/* ---------- 4: unique number ---------- */
+/* ---------- الرقم الفلتة ---------- */
 function uniqueGame(){G={r:0,R:3};uRound()}
 function uRound(){G.r++;if(G.r>G.R)return end('uni');G.pick=[];G.p=0;uTurn()}
 function uTurn(){
@@ -191,64 +161,309 @@ function uReveal(){
   app.innerHTML=hdr('الرقم الفلتة')+`<h2>${w>=0?'الفايز':'مفيش رقم وحيد!'}</h2><div class="box">${G.pick.map((k,i)=>`<div class="pl">${pc(i)}<b style="margin-right:auto;font-size:26px">${ar(k)}</b>${cnt[k]>1?'💥 اتكرّر':''}${i===w?'🏆 +٢':''}</div>`).join('')}</div><button class="btn" onclick="uRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`;
 }
 
+/* ---------- ملف سري (قضايا) ---------- */
+const CASES=[
+{title:'آخر بث',teaser:'الكاميرا وقفت… بس الكذب كمّل.',diff:'صعب',dc:'hard',players:'٤-٦',
+story:'كابتن زيزو بيعمل بثّ كل يوم الساعة ١١ بالليل من استوديو صغير في شقته. امبارح الساعة ١١:٤٠ البث وقف فجأة من غير ما يسلّم، وبعدها بتلات ساعات الحساب نزّل فيديو فيه زيزو بيقول إنه مسافر ومش راجع قريب. أهله بيقولوا إنه لسه في البيت. إنتوا الشلة اللي كانت معاه في الاستوديو بالليل… وواحد فيكم عارف أكتر من الباقي.',
+clues:['الباب الخلفي للاستوديو مقفول من جوّه بالمفتاح. يعني اللي طلع، طلع من نفس الباب اللي الشلة كلها قاعدة عنده.',
+'الفيديو الجديد اتنزّل من شبكة نت البيت، مش من داتا ولا من أي مكان تاني.',
+'الميموري كارد اللي كان عليه البث الأصلي اتفورمات الساعة ١٢:١٠ بالليل.',
+'موبايل زيزو لسه بيشحن في الأوضة، والشاحن مش منزوع من الحيطة.',
+'في كوباية قهوة سخنة على المكتب الساعة ١:٣٠ — يعني حد عمل قهوة بعد ما البث وقف بساعة ونص.',
+'على مقبض درج المكتب أثر إيد مرشوش، والدرج فيه فلوس ناقصة.'],
+culprit:'إنت اللي وقّفت البث ونزّلت الفيديو. اللي محدّش يعرفها غيرك: إن الباب الخلفي كان مقفول من جوّه، وإن الفيديو اتنزّل من نت البيت. لو حد سألك، دوّر الكلام على اللي كان بيدوّر في الدرج.',
+secrets:['إنت كنت بتكلّم في التليفون بره الاستوديو ربع ساعة ومحدّش عارف مع مين.','إنت واخد من زيزو ٥٠٠ جنيه من شهر ومش رجعتهم.','إنت كنت بتفتّش في درج المكتب بدري عشان تدوّر على شاحن ومكنتش لاقي.','إنت نمت على الكنبة من ١١ ونص لـ ١٢ ونص، ومحدّش شافك في الوقت ده.','إنت صوّرت ستوري من الاستوديو ومسحتها بعدها على طول.','إنت كنت بتقرا رسايل زيزو على اللابتوب وهو في الحمام.'],
+truth:'اللي عمل كده كان لازم يكون في البيت الساعة ١٢:١٠، لأن الفيديو نزل من نت البيت. وكان لازم يعرف إن الباب الخلفي مقفول من جوّه. يعني اللي طلع من الاستوديو كان لسه جوه الشقة، واللي عمل القهوة الساعة ١:٣٠ كان قاعد مستني. اسألوا نفسكم: مين اللي مكانش مستعجل يمشي؟'},
 
-/* ---------- 5: picasso ---------- */
-const W=['جمل','بيتزا','هرم','موبايل','كورة','شمس','سمكة','كرسي','طيارة','قطر','نخلة','ساعة','نظارة','عربية','قلب','تليفزيون','أسد','شجرة','باب','فراشة','مفتاح','قهوة','دراجة','برج القاهرة','ثلاجة','تمساح','مظلّة','صاروخ','كباية شاي','مروحة'];
-function picasso(){G={r:0,R:P.length,ws:[...W].sort(()=>Math.random()-.5)};pRound()}
-function pRound(){G.r++;if(G.r>G.R)return end('pic');G.d=G.r-1;G.w=G.ws[G.r-1];
-  passScreen(G.d,'الباقي ماينفعش يبصّوا! هتشوف الكلمة وترسمها',()=>{
-    app.innerHTML=`<div class="center" style="margin-top:60px"><p class="sub">ارسم:</p><div class="big" style="font-size:52px;color:#ffd166">${G.w}</div><p class="sub">ممنوع كتابة حروف أو أرقام</p><button class="btn" id="go2">ابدأ الرسم (٦٠ ثانية)</button></div>`;
-    $('#go2').onclick=pDraw;
+{title:'العزومة',teaser:'الأكل خلص… والظرف كمان.',diff:'متوسط',dc:'mid',players:'٣-٥',
+story:'تيتة سميرة عملت عزومة العيد في شقتها القديمة. وسط العزومة، الظرف اللي فيه ٣٠ ألف جنيه (فلوس فرح بنتها) اختفى من أوضة النوم. الباب كان مقفول، ومحدّش دخل غير الشلة اللي في الصالة… أو ده اللي كل واحد بيقوله.',
+clues:['الظرف كان في درج الكومودينو. الدرج مفتوح، بس مفيش أي كسر في القفل.',
+'شباك أوضة النوم مفتوح على البلكونة، والبلكونة بتطل على السلم الخدمي.',
+'تحت السجادة في الأوضة فيه ٣٥٠ جنيه مرميين، كأن حد كان مستعجل ومش عارف يعدّ.',
+'تيتة سميرة قالت إنها دخلت الأوضة مرتين بس: مرة تجيب الشاحن، ومرة تقفل التكييف.',
+'واحد من الشلة كان بيسأل كتير عن «أوضة النوم فين» قبل العزومة بأسبوع.',
+'القطة كانت مقفولة في الأوضة، ولما فتحوا الباب طلعت جري — يعني الباب كان مقفول من برّه.'],
+culprit:'إنت اللي خدت الظرف. اللي محدّش يعرفها غيرك: إنك دخلت من البلكونة على السلم الخدمي، وإن الفلوس اللي تحت السجادة سقطت منك وإنت بتعدّ. لو حد سألك، قول إنك كنت في المطبخ بتساعد.',
+secrets:['إنت كنت بتاكل من الحلة في المطبخ قبل الأكل.','إنت أخدت سيجارتين من علبة عمك من غير ما تقوله.','إنت كنت بتتفرّج على تليفون ابن خالتك وهو في الحمام.','إنت قلت لتيتة إن الأكل مالوش طعم، وهي سمعتك.','إنت كنت عايز تسلف ٥ آلاف من حد ومكسوف تقول.','إنت دخلت الأوضة تستخدم المراية ومسحتها بسرعة.'],
+truth:'الظرف خرج من البلكونة على السلم الخدمي، يعني اللي خده كان عارف البيت وعارف إن الباب بيقفل من برّه. واللي سقط منه ٣٥٠ جنيه كان مستعجل. مين فيكم كان عارف تفاصيل الشقة قبل ما يجي؟'},
+
+{title:'آخر ليلة',teaser:'الصبح لقوا العربية واقفة… والبوابة مفتوحة.',diff:'صعب',dc:'hard',players:'٤-٦',
+story:'الشلة راحوا كامب في الفيوم ليلة الجمعة. الصبح لقوا عجل العربية مشقوق، والموبايلات اللي كانت بتتشحن في الخيمة مقلوبة، والبوابة مفتوحة على الصحرا. صاحب الكامب بيقول إنه نايم من ١٢، ومحدّش دخل من برّه.',
+clues:['الكاوتش مشقوق من الجنب بمطواة صغيرة، مش بالمسامير اللي على الطريق.',
+'سلك الشاحن في الخيمة متقطّع، والفيشة لسه في البطارية.',
+'في رملة جوه الخيمة أثر جزمة مقاس ٤٣، ومقاسات الشلة كلها ٤١ و٤٢ إلا واحد.',
+'البوابة مفتوحة من جوّه، والسلك بتاعها مشدود مش مقطوع.',
+'واحد في الشلة كان بيسأل صاحب الكامب: «العربية تنفع تمشي من غير استبن؟»',
+'الفانوس اللي على البوابة لسه شغّال الساعة ٦ الصبح، وهو مش بيتشحن غير من كهربا الخيمة.'],
+culprit:'إنت اللي عملت كده عشان الرحيل يتأجل يوم كمان. اللي محدّش يعرفها غيرك: إنك فتحت البوابة من جوّه، وإن الأثر اللي في الخيمة بتاعك. لو حد سألك، قول إنك سمعت صوت عربيات برّه.',
+secrets:['إنت كنت بتكلّم في التليفون بره الخيمة لحد ٢ الصبح.','إنت خدت فلوس من صندوق الشلة عشان تجيب سجاير.','إنت كنت عايز تمشي بدري ومكسوف تقول.','إنت كسرت كباية الشاي بتاعة صاحب الكامب وخبيت الشقفة.','إنت نمت في العربية ساعة ومحدّش شافك.','إنت كنت بتصوّر الشلة وهي نايمة.'],
+truth:'اللي فتح البوابة كان جوه الكامب، واللي قطع السلك كان عارف إن الفانوس مش هيقعد شغّال غير من كهربا الخيمة. الأثر في الخيمة بتاع حد من الشلة. اسألوا: مين كان عايز الرحيل يتأجل؟'},
+
+{title:'الملف',teaser:'العرض اتسرق قبل الاجتماع بساعة.',diff:'متوسط',dc:'mid',players:'٣-٥',
+story:'في شركة صغيرة، العرض التقديمي بتاع مشروع السنة كان لازم يتقدّم الساعة ١٠. الساعة ٩، الملف اتبعت بالإيميل للمنافس، والنسخة الأصلية اتمسحت من السيرفر. خمسة بس كان معاهم صلاحية يفتحوا الفولدر.',
+clues:['الإيميل خرج الساعة ٨:٥٥ من كمبيوتر الشركة، مش من موبايل.',
+'الفولدر كان مقفول بكلمة سر، ومحدّش طلب استرجاع كلمة السر الأسبوع اللي فات.',
+'في أكونت الملف، آخر تعديل اتعمل الساعة ٨:٤٠ من جهاز اسمه «RECEPTION».',
+'كاميرا المدخل سجّلت واحد بس داخل من ٨ لـ ٩، وواحد تاني كان أصلًا جوه من الفجر.',
+'المنافس رد بالإيميل بعد نص ساعة: «شكرًا على الملف، هنقدّمه بكرة» — يعني حد عنده رقمه.',
+'في سلة المحذوفات، ملف اسمه «مشروع-نسخة-احتياطية» اتمسح الساعة ٩:٠٥.'],
+culprit:'إنت اللي بعت الملف. اللي محدّش يعرفها غيرك: إنك استخدمت جهاز الاستقبال (RECEPTION)، وإن الملف الاحتياطي اللي في سلة المحذوفات إنت اللي مسحته. لو حد سألك، قول إنك كنت بتطبع أوراق.',
+secrets:['إنت كنت بتقدّم على شغل في نفس الشركة المنافسة.','إنت أخدت ساعة زيادة في الحضور الشهر ده ومحدّش عرف.','إنت قلت لزميل إن العرض «مش قد كده» والكلام وصل للمدير.','إنت كنت بتفتح فولدرات مش بتاعتك عشان تشوف المرتبات.','إنت واخد لابتوب الشركة في البيت من شهر.','إنت مسحت ملفات قديمة من السيرفر عشان تفضّي مكان.'],
+truth:'الإيميل خرج من جهاز الشركة، واللي عمله كان عارف إن حد تاني جوه من الفجر. آخر تعديل كان من جهاز الاستقبال، والنسخة الاحتياطية اتمسحت بعد الإرسال بعشر دقايق. اسألوا: مين كان قاعد على جهاز الاستقبال الساعة ٨:٤٠؟'}
+];
+let C=null;
+function caseList(){
+  clr();
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>ملف سري 🗂️</b></div>
+  <p class="sub">دوس على قضية للبدء</p>
+  ${CASES.map((c,i)=>`<div class="case" onclick="caseIntro(${i})">
+    <div class="ttl">${c.title}</div>
+    <div class="teaser">${c.teaser}</div>
+    <div class="badgeRow"><span class="diff ${c.dc}">${c.diff}</span><span class="tag">👥 ${c.players} لاعبين</span>${i<2?'<span class="newTag">جديد</span>':''}</div>
+  </div>`).join('')}`;
+}
+function caseIntro(i){
+  clr();const c=CASES[i];C={i:i,c:c,p:0,v:[],revealed:0,culprit:0};
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="caseList()">⬅ القضايا</button><b>ملف سري</b></div>
+  <div class="case" style="cursor:default"><div class="ttl">${c.title}</div><div class="teaser">${c.teaser}</div>
+  <div class="badgeRow"><span class="diff ${c.dc}">${c.diff}</span><span class="tag">👥 ${c.players} لاعبين</span><span class="tag">⏱️ ١٥-٢٥ دقيقة</span></div></div>
+  <h3>القصة</h3><p class="story">${c.story}</p>
+  <h3>إزاي تلعبوا</h3>
+  <div class="hintbox"><div class="ic">📱</div><div>موبايل واحد بيلف على الكل. كل واحد يشوف دوره في سرّية: واحد مجرم والباقي محققين. بعدين الأدلة بتتكشف واحد واحد، وكل واحد عنده سر صغير يخليه مشتبه فيه. في الآخر كل واحد يصوّت: مين المجرم؟</div></div>
+  <button class="btn" onclick="caseRoles()">يلا نبدأ 🔎</button>`;
+}
+function caseRoles(){
+  C.culprit=Math.floor(Math.random()*P.length);
+  C.secrets=shuffle(C.c.secrets);
+  C.p=0;caseRoleTurn();
+}
+function caseRoleTurn(){
+  if(C.p>=P.length)return caseClues();
+  passScreen(C.p,'شوف دورك لوحدك، وبعدين اقفل الشاشة وسلّم الموبايل',()=>{
+    const isC=C.p===C.culprit, sec=C.c.secrets[C.p]||'';
+    const body=isC?C.c.culprit:('<b>سرّك الصغير:</b> '+sec+'<br><br>ماتقولوش لحد. بس لو حد سألك، جاوب بذكاء — السر ده بيخليك مشتبه فيه وإنت بريء.');
+    app.innerHTML=`<div class="center" style="margin-top:16px">
+      <div style="font-size:66px">${isC?'🕵️':'🔎'}</div>
+      <h2>${isC?'إنت المجرم':'إنت محقّق بريء'}</h2>
+      <div class="secret" style="text-align:right">${body}</div>
+      <button class="btn" id="ok">فهمت، خبّي الشاشة</button></div>`;
+    $('#ok').onclick=()=>{C.p++;caseRoleTurn()};
   });
 }
-function pDraw(){
-  app.innerHTML=hdr('خربشة 🎨')+`<div class="center"><div class="big" style="font-size:40px;margin:2px" id="tt">٦٠</div></div><canvas id="cv"></canvas><button class="btn gray" onclick="pClear()">مسح</button><button class="btn" onclick="pEnd()">اتخمّنت! ✅</button>`;
-  const c=$('#cv');c.width=c.clientWidth*2;c.height=680;const x=c.getContext('2d');x.lineWidth=7;x.lineCap='round';x.strokeStyle=COLORS[G.d];
-  let dr=false;const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
-  c.onpointerdown=e=>{dr=true;const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b);x.stroke();c.setPointerCapture(e.pointerId)};
-  c.onpointermove=e=>{if(!dr)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke()};
-  c.onpointerup=()=>dr=false;
-  G.cx=x;G.left=60;const tick=()=>{G.left--;$('#tt').textContent=ar(Math.max(G.left,0));if(G.left<=0){beep(300,.5);vib(300);pEnd()}else tm=setTimeout(tick,1000)};tm=setTimeout(tick,1000);
+function caseClues(){C.revealed=0;caseClueScreen()}
+function caseClueScreen(){
+  const c=C.c,n=c.clues.length;
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="caseList()">⬅</button><b>الأدلة</b></div>
+  <h2>الأدلة (${ar(C.revealed)}/${ar(n)})</h2>
+  ${c.clues.slice(0,C.revealed).map((t,i)=>`<div class="clue"><b>دليل ${ar(i+1)}:</b> ${t}</div>`).join('')}
+  ${Array.from({length:n-C.revealed},(_,k)=>`<div class="locked">دليل ${ar(C.revealed+k+1)} — لسه مقفول 🔒</div>`).join('')}
+  ${C.revealed<n?`<button class="btn" onclick="caseNextClue()">اكشف الدليل ${ar(C.revealed+1)} 🔓</button>`
+  :`<div class="hintbox"><div class="ic">💬</div><div>دلوقتي اتكلّموا: كل واحد يقول مين شاكك فيه وليه. ماتقولوش سرّكم، بس دافعوا عن نفسكم.</div></div><button class="btn" onclick="caseVoteStart()">نصوّت 🗳️</button>`}`;
 }
-function pClear(){G.cx.clearRect(0,0,9999,9999)}
-function pEnd(){clr();
-  app.innerHTML=hdr('خربشة 🎨')+`<h2>الكلمة كانت: ${G.w}</h2><p class="sub">مين خمّن صح؟</p><div class="opts">${P.map((p,i)=>i===G.d?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="pWin(${i})">${p}</button>`).join('')}</div><button class="btn gray" onclick="pWin(-1)">محدّش خمّن</button>`}
-function pWin(i){if(i>=0){add(i,1);add(G.d,1)}pRound()}
-
-/* ---------- 6: crime ---------- */
-const WP=['سكّينة','شمعدان','حبل','مسدس مياه','مفتاح إنجليزي','وسادة'];
-const PL=['المتحف','الفيلا','المطعم','القطر','الفندق','المسرح'];
-function crime(){G={r:0,R:P.length>3?3:2};cRound()}
-function cRound(){G.r++;if(G.r>G.R)return end('crime');
-  G.inn=Math.floor(Math.random()*P.length);G.wp=WP[Math.floor(Math.random()*6)];G.pl=PL[Math.floor(Math.random()*6)];G.p=0;G.v=[];cShow()}
-function cShow(){
-  passScreen(G.p,`الجولة ${ar(G.r)}/${ar(G.R)} · شوف دورك في سرّية`,()=>{
-    const inn=G.p===G.inn;
-    app.innerHTML=`<div class="center" style="margin-top:40px"><div style="font-size:70px">${inn?'😇':'🔪'}</div><h2>${inn?'إنت البريء!':'إنت من العصابة'}</h2>${inn?'<p class="sub">إنت ماتعرفش تفاصيل الجريمة. اسمع كويس واتصرّف إنك عارف!</p>':`<div class="box"><p>السلاح: <b style="color:#ffd166;font-size:26px">${G.wp}</b></p><p>المكان: <b style="color:#ffd166;font-size:26px">${G.pl}</b></p></div><p class="sub">اكتشف مين البريء من غير ما تقول التفاصيل صريحة</p>`}<button class="btn" id="ok">فهمت</button></div>`;
-    $('#ok').onclick=()=>{G.p++;G.p<P.length?cShow():cTalk()};
+function caseNextClue(){C.revealed++;beep(720,.1);vib(30);caseClueScreen()}
+function caseVoteStart(){C.p=0;C.v=[];caseVoteTurn()}
+function caseVoteTurn(){
+  if(C.p>=P.length)return caseReveal();
+  passScreen(C.p,'صوّت في سرّية: مين المجرم؟',()=>{
+    app.innerHTML=`<div class="top"><button class="btn small gray" onclick="caseList()">⬅</button><b>التصويت</b></div>
+    <h2 style="margin:20px 0">مين المجرم؟</h2>
+    <div class="opts">${P.map((p,i)=>i===C.p?'':`<button class="btn" style="background:${COLORS[i%COLORS.length]};box-shadow:none" onclick="caseV(${i})">${p}</button>`).join('')}</div>`;
   });
 }
-function cTalk(){
-  const o=[...Array(P.length).keys()].sort(()=>Math.random()-.5);
-  app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>التحقيق</h2><div class="box"><p>كل واحد بالدور يقول <b>جملة واحدة</b> عن الجريمة (من غير ما يقول السلاح أو المكان). بعدين يسألوا بعض أسئلة.</p><p>ترتيب الكلام:</p>${o.map((i,k)=>`<div class="pl"><b>${ar(k+1)}</b>${pc(i)}</div>`).join('')}</div><p class="sub">البريء محتاج يبان إنه عارف… والعصابة محتاجة تكشفه!</p><button class="btn" onclick="G.p=0;cVote()">نصوّت</button>`;
+function caseV(i){C.v[C.p]=i;C.p++;vib(30);caseVoteTurn()}
+function caseReveal(){
+  const cnt=P.map(_=>0);C.v.forEach(i=>{if(i!=null)cnt[i]++});
+  const m=Math.max.apply(null,cnt);
+  const top=cnt.map((x,i)=>x===m?i:-1).filter(i=>i>=0);
+  const caught=top.length===1&&top[0]===C.culprit;
+  C.v.forEach((i,k)=>{if(i===C.culprit)add(k,2)});
+  if(!caught)add(C.culprit,3);
+  beep(caught?820:260,.3);vib(120);
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="caseList()">⬅</button><b>النتيجة</b></div>
+  <div class="center" style="margin-top:6px"><div style="font-size:60px">${caught?'🎉':'😈'}</div>
+  <h2>المجرم كان: ${P[C.culprit]}</h2>
+  <p class="sub">${caught?'الشلة كشفته! كل اللي صوّت صح +٢':'المجرم هرب! +٣'}</p></div>
+  <div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(cnt[i])||'—'}</span>${i===C.culprit?'🕵️':''}${C.v[i]===C.culprit?' ✅':''}</div>`).join('')}</div>
+  <h3>إيه اللي حصل فعلًا</h3><div class="clue" style="border-right-color:#22c55e">${C.c.truth}</div>
+  <button class="btn" onclick="caseIntro(${C.i})">🔁 نفس القضية تاني</button>
+  <button class="btn alt" onclick="caseList()">🗂️ قضية تانية</button>
+  <button class="btn gray" onclick="menu()">🎮 لعبة تانية</button>`;
 }
-function cVote(){
-  passScreen(G.p,'مين البريء في رأيك؟ صوّت في سرّية',()=>{
-    app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2 style="margin:20px 0">مين البريء؟</h2><div class="opts">${P.map((p,i)=>i===G.p?'':`<button class="btn" style="background:${COLORS[i]};box-shadow:none" onclick="cV(${i})">${p}</button>`).join('')}</div>`})}
-function cV(i){G.v.push(i);G.p++;G.p<P.length?cVote():cReveal()}
-function cReveal(){
-  const c=P.map(_=>0);G.v.forEach(i=>c[i]++);const m=Math.max(...c);
-  const top=c.map((x,i)=>x===m?i:-1).filter(i=>i>=0);const caught=top.length===1&&top[0]===G.inn;
-  if(caught){P.forEach((_,i)=>{if(i!==G.inn)S[i]++})}else add(G.inn,3);bar();
-  const opts=[G.wp,...WP.filter(w=>w!==G.wp).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);G.opts=opts;
-  app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>البريء كان: ${P[G.inn]} 😇</h2><div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${'🗳️'.repeat(c[i])||'—'}</span></div>`).join('')}</div><p class="center"><b>${caught?'العصابة كشفته! +١ لكل واحد منهم':'البريء نجا! +٣ ليه'}</b></p>${caught?`<div class="box"><p class="center">فرصة أخيرة لـ ${P[G.inn]}: خمّن السلاح (+٢)</p><div class="opts">${opts.map(w=>`<button class="btn alt" onclick="cGuess('${w}')">${w}</button>`).join('')}</div></div>`:`<button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}`;
+
+/* ---------- الفتيل ---------- */
+let F=null;
+function fuseGame(){clr();F={r:0,R:3,hidden:true,pts:P.map(_=>0),round:[]};fuseSetup()}
+function fuseSetup(){
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>الفتيل 🧨</b></div>
+  <div class="hintbox"><div class="ic">⚡</div><div>اضغط وامسك عشان النقط تزيد. سيب قبل ما الفتيل يخلص — لو خلص وإيدك عليه، تخسر نقط الجولة كلها.</div></div>
+  <div class="box"><b>عدد الجولات</b>
+    <div class="seg" style="margin-top:10px">${[1,2,3,4,5].map(k=>`<button class="btn ${k===F.R?'':'off'}" onclick="F.R=${k};fuseSetup()">${ar(k)}</button>`).join('')}</div></div>
+  <div class="box" onclick="F.hidden=!F.hidden;fuseSetup()" style="cursor:pointer">
+    <div class="pl"><b style="margin-right:auto">الترتيب يفضل مخفي</b><span style="font-size:26px">${F.hidden?'✅':'⬜'}</span></div>
+    <p class="sub" style="margin:0;text-align:right;font-size:13px">${F.hidden?'النقط مش هتظهر غير في الآخر — عشان محدّش يقلّد':'النقط ظاهرة على الشريط تحت'}</p></div>
+  <button class="btn" onclick="fuseStart()">ابدأوا اللعب 🔥</button>`;
 }
-function cGuess(w){const ok=w===G.wp;if(ok)add(G.inn,2);app.innerHTML=hdr('بريء يا باشا 🕵️')+`<h2>${ok?'صح! +٢ للبريء 🎉':'غلط! السلاح كان '+G.wp}</h2><button class="btn" onclick="cRound()">${G.r<G.R?'الجولة اللي بعدها':'النتيجة'}</button>`}
+function fuseStart(){clr();F.r=0;F.pts=P.map(_=>0);fuseRound()}
+function fuseRound(){
+  clr();F.r++;if(F.r>F.R)return fuseEnd();
+  F.round=P.map(_=>null);F.p=0;fuseTurn();
+}
+function fuseTurn(){
+  if(F.p>=P.length)return fuseRoundEnd();
+  passScreen(F.p,`الجولة ${ar(F.r)}/${ar(F.R)} · امسك الزرار تجمع نقط، وسيب قبل ما الفتيل يخلص`,fusePlay);
+}
+function fusePlay(){
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅</button><b>الجولة ${ar(F.r)}/${ar(F.R)}</b></div>
+  <h2>${P[F.p]}</h2>
+  <p class="sub" id="fst">اضغط وامسك 👇</p>
+  <div class="fusebtn" id="fb">امسك</div>
+  <div class="big" id="fp" style="font-size:52px;color:#ffd166">٠</div>
+  <p class="sub" style="font-size:13px">النقط بتزيد كل ربع ثانية · الفتيل مخفي</p>`;
+  const b=$('#fb');let t0=0,boomAt=0,iv=null,over=false,armed=false;
+  const boom=()=>{if(over)return;over=true;clearInterval(iv);iv=null;b.classList.remove('hot');b.textContent='💥';beep(110,.5);vib(400);F.round[F.p]=0;setTimeout(()=>fuseResult(0,true),650)};
+  const up=()=>{if(over||!armed)return;over=true;clearInterval(iv);iv=null;const ms=performance.now()-t0;const pts=Math.floor(ms/250);b.classList.remove('hot');b.textContent='✅';beep(780,.16);F.round[F.p]=pts;add(F.p,pts);fuseResult(pts,false)};
+  b.onpointerdown=e=>{if(over)return;armed=true;t0=performance.now();boomAt=1800+Math.random()*4700;b.classList.add('hot');b.textContent='كمّل…';$('#fst').textContent='سيب في الوقت!';vib(20);
+    iv=setInterval(()=>{const e=performance.now()-t0;$('#fp').textContent=ar(Math.floor(e/250));if(e>=boomAt)boom()},60)};
+  b.onpointerup=up;b.onpointercancel=up;
+}
+function fuseResult(pts,boom){
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅</button><b>الفتيل 🧨</b></div>
+  <div class="center" style="margin-top:14px"><div style="font-size:70px">${boom?'💥':'✅'}</div>
+  <h2>${boom?'الفتيل خلص!':'سِبت في الوقت'}</h2>
+  <div class="big" style="font-size:46px;color:${boom?'#fca5a5':'#86efac'}">${boom?'٠':ar(pts)} نقطة</div>
+  <p class="sub">${boom?'خسرت نقط الجولة كلها':'النقط اتضافت ليك'}</p>
+  <button class="btn" onclick="F.p++;fuseTurn()">${F.p<P.length-1?'اللاعب اللي بعده':'خلصت الجولة'}</button></div>`;
+}
+function fuseRoundEnd(){
+  const rows=P.map((p,i)=>`<div class="pl">${pc(i)}<b style="margin-right:auto;font-size:22px">${ar(F.round[i]||0)}</b></div>`).join('');
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅</button><b>الفتيل 🧨</b></div>
+  <h2>جولة ${ar(F.r)} خلصت</h2>
+  ${F.hidden?`<div class="hintbox"><div class="ic">🙈</div><div>الترتيب مخفي زي ما اخترتوا. هتشوفوه في الآخر.</div></div>`:`<div class="box">${rows}</div>`}
+  <button class="btn" onclick="fuseRound()">${F.r<F.R?'الجولة اللي بعدها':'النتيجة النهائية'}</button>`;
+}
+function fuseEnd(){
+  app.innerHTML=ranking('النتيجة النهائية')+`<button class="btn" onclick="fuseGame()">🔁 العب تاني</button><button class="btn alt" onclick="menu()">🎮 لعبة تانية</button>`;
+}
+
+/* ---------- دومينو ---------- */
+let D=null;
+function dominoes(){
+  clr();
+  const n=P.length,deck=[];
+  for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)deck.push([a,b]);
+  const sh=shuffle(deck);
+  D={hands:[],boneyard:[],chain:[],turn:0,passes:0,done:false,sel:null,msg:''};
+  for(let i=0;i<n;i++){D.hands.push([]);for(let k=0;k<7;k++)D.hands[i].push(sh.pop())}
+  D.boneyard=sh;
+  D.hands=D.hands.map(h=>h.slice().sort((x,y)=>(y[0]+y[1])-(x[0]+x[1])));
+  let best=-1,bi=0;
+  for(let i=0;i<n;i++){
+    const dbl=D.hands[i].filter(t=>t[0]===t[1]).sort((x,y)=>y[0]-x[0])[0];
+    const sc=dbl?100+dbl[0]:Math.max.apply(null,D.hands[i].map(t=>t[0]+t[1]));
+    if(sc>best){best=sc;bi=i}
+  }
+  D.turn=bi;
+  const dbl=D.hands[bi].filter(t=>t[0]===t[1]).sort((x,y)=>y[0]-x[0])[0];
+  if(dbl){D.hands[bi]=D.hands[bi].filter(t=>t!==dbl);D.chain=[dbl];D.turn=(bi+1)%n;D.msg=P[bi]+' بدأ بالدوبل '+ar(dbl[0])+'/'+ar(dbl[0])}
+  else D.msg=P[bi]+' هيبدأ اللعب';
+  dominoIntro();
+}
+function dominoIntro(){
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>دومينو</b></div>
+  <div class="hintbox"><div class="ic"><span class="dico" style="width:30px;height:42px"><span>٦</span><span class="sp"></span><span>٦</span></span></div><div>كل واحد بياخد ٧ أحجار. بتلعب حجر من إيدك على أي طرف من الطاولة بنفس الرقم. اللي حجره يخلص الأول ياخد مجموع نقط اللي في إيد الباقي.</div></div>
+  <div class="box"><div class="pl"><b style="margin-right:auto">اللاعبين</b><span>${ar(P.length)}</span></div>
+  <div class="pl"><b style="margin-right:auto">المخزن (الاستبن)</b><span>${ar(D.boneyard.length)} حجر</span></div></div>
+  <p class="sub">${D.msg}</p>
+  <button class="btn" onclick="dTurn()">يلا نلعب 🔁</button>`;
+}
+function dTurn(){
+  clr();
+  if(D.done)return;
+  if(D.hands[D.turn].length===0)return dEnd(D.turn,'out');
+  passScreen(D.turn,'خبّي حجرك عن الباقي — دورك إنت',dPlay);
+}
+function boardHTML(){
+  if(!D.chain.length)return `<div class="board"><span style="opacity:.6;font-size:14px">الطاولة فاضية — أول حجر هيبدأ</span></div>`;
+  return `<div class="ends"><span>شمال ${ar(D.chain[0][0])}</span><span>يمين ${ar(D.chain[D.chain.length-1][1])}</span></div>
+  <div class="board">${D.chain.map(t=>`<div class="dt h">${ar(t[0])}<div class="sep"></div>${ar(t[1])}</div>`).join('')}</div>`;
+}
+function dPlay(){
+  const me=D.turn,h=D.hands[me];
+  const L=D.chain.length?D.chain[0][0]:null,R=D.chain.length?D.chain[D.chain.length-1][1]:null;
+  const can=t=>D.chain.length===0||t[0]===L||t[1]===L||t[0]===R||t[1]===R;
+  const playable=h.filter(can).length;
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅</button><b>دومينو</b></div>
+  ${boardHTML()}
+  <div class="meta"><span>دور: <b>${P[me]}</b></span><span>المخزن: ${ar(D.boneyard.length)}</span></div>
+  <div class="hand">${h.map((t,i)=>`<div class="dt ${can(t)?'play':'dis'} ${D.sel===i?'sel':''}" ${can(t)?`onclick="dPick(${i})"`:''}>${ar(t[0])}<div class="sep"></div>${ar(t[1])}</div>`).join('')}</div>
+  ${playable===0?(D.boneyard.length?`<button class="btn" onclick="dDraw()">مفيش حجر ينفع… اسحب من المخزن</button>`:`<button class="btn alt" onclick="dPass()">مش عندك حجر… عدّي ⏭️</button>`):''}
+  ${D.sel!==null?`<div class="box"><p class="center" style="margin:0 0 8px">تحط الحجر فين؟</p><div class="opts">
+    <button class="btn" onclick="dPlace(D.sel,'left')">ع الشمال (${ar(D.chain[0][0])})</button>
+    <button class="btn alt" onclick="dPlace(D.sel,'right')">ع اليمين (${ar(D.chain[D.chain.length-1][1])})</button></div>
+    <button class="btn gray" onclick="D.sel=null;dPlay()">إلغاء</button></div>`:''}`;
+}
+function dPick(i){
+  const t=D.hands[D.turn][i];
+  if(D.chain.length===0){dPlace(i,'first');return}
+  const L=D.chain[0][0],R=D.chain[D.chain.length-1][1];
+  const okL=t[0]===L||t[1]===L,okR=t[0]===R||t[1]===R;
+  if(okL&&okR&&L!==R){D.sel=i;dPlay();return}
+  dPlace(i,okL?'left':'right');
+}
+function dPlace(i,side){
+  const t=D.hands[D.turn].splice(i,1)[0];D.sel=null;
+  if(side==='first'||D.chain.length===0){D.chain=[t]}
+  else if(side==='left'){const L=D.chain[0][0];D.chain.unshift(t[1]===L?[t[0],t[1]]:[t[1],t[0]])}
+  else{const R=D.chain[D.chain.length-1][1];D.chain.push(t[0]===R?[t[0],t[1]]:[t[1],t[0]])}
+  beep(680,.08);vib(25);
+  if(D.hands[D.turn].length===0)return dEnd(D.turn,'out');
+  D.passes=0;D.turn=(D.turn+1)%P.length;dTurn();
+}
+function dDraw(){
+  if(!D.boneyard.length)return dPlay();
+  D.hands[D.turn].push(D.boneyard.pop());beep(520,.06);vib(20);
+  const me=D.turn,h=D.hands[me];
+  const L=D.chain.length?D.chain[0][0]:null,R=D.chain.length?D.chain[D.chain.length-1][1]:null;
+  const can=t=>D.chain.length===0||t[0]===L||t[1]===L||t[0]===R||t[1]===R;
+  if(h.some(can))dPlay();
+  else if(D.boneyard.length)dPlay();
+  else dPass();
+}
+function dPass(){
+  D.passes++;
+  if(D.passes>=P.length)return dEnd(-1,'block');
+  D.turn=(D.turn+1)%P.length;dTurn();
+}
+function dEnd(win,why){
+  D.done=true;
+  const pips=D.hands.map(h=>h.reduce((a,t)=>a+t[0]+t[1],0));
+  let line='';
+  if(why==='out'){
+    const total=pips.reduce((a,v,i)=>a+(i===win?0:v),0);
+    add(win,total);
+    line=`<b>${P[win]}</b> خلّص حجره! +${ar(total)} نقطة`;
+  }else{
+    const m=Math.min.apply(null,pips);
+    const ws=pips.map((v,i)=>v===m?i:-1).filter(i=>i>=0);
+    const total=pips.reduce((a,v,i)=>a+(ws.indexOf(i)>=0?0:v),0);
+    ws.forEach(i=>add(i,total));
+    line=`اللعب اتقفل! أقل حجر عند <b>${ws.map(i=>P[i]).join(' و ')}</b> +${ar(total)} نقطة`;
+  }
+  beep(820,.25);vib(100);
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅</button><b>دومينو</b></div>
+  <h2>${why==='out'?'حجر خلص!':'اللعب اتقفل'}</h2>
+  <p class="center" style="font-size:18px">${line}</p>
+  ${boardHTML()}
+  <div class="box">${P.map((p,i)=>`<div class="pl">${pc(i)}<span style="margin-right:auto">${ar(pips[i])} نقطة في إيده</span></div>`).join('')}</div>
+  <button class="btn" onclick="dominoes()">🔁 جولة تانية</button>
+  <button class="btn alt" onclick="menu()">🎮 لعبة تانية</button>`;
+}
 
 /* ---------- end ---------- */
 function end(m){
   clr();
-  app.innerHTML=ranking('النتيجة الحالية')+`<button class="btn" onclick="({stop:stopGame,light:lightning,who:whoGame,uni:uniqueGame,pic:picasso,crime:crime})['${m}']()">🔁 العب تاني</button><button class="btn alt" onclick="menu()">🎮 لعبة تانية</button>`;
+  const f={uni:uniqueGame,case:caseList,fuse:fuseGame,dom:dominoes}[m]||menu;
+  app.innerHTML=ranking('النتيجة الحالية')+`<button class="btn" onclick="(${f.name})()">🔁 العب تاني</button><button class="btn alt" onclick="menu()">🎮 لعبة تانية</button>`;
 }
 setup();
 </script>
