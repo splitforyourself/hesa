@@ -86,6 +86,8 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .ends{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin:2px 4px;direction:ltr}
 .meta{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:6px}
+.pbar{height:8px;border-radius:6px;background:#ffffff22;overflow:hidden;margin:-2px 0 10px}
+.pbar i{display:block;height:100%;border-radius:6px}
 .owner{margin:20px 0 6px;text-align:center;font-weight:700;font-size:15px;opacity:.95}
 .owner a{color:#ffd166;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .dico{display:inline-flex;flex-direction:column;width:36px;background:#f7f4ec;border-radius:8px;padding:3px;box-shadow:0 4px 9px #0007,inset 0 0 0 1px #00000022;direction:ltr}
@@ -360,13 +362,14 @@ const PIPS={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
 function halfHTML(v){let s='';for(let i=0;i<9;i++)s+='<i class="'+(PIPS[v].indexOf(i)>=0?'p':'')+'"></i>';return '<span class="half">'+s+'</span>'}
 function tileHTML(t,cls,attrs){return '<div class="dt '+(cls||'')+'" '+(attrs||'')+'>'+halfHTML(t[0])+'<span class="line"></span>'+halfHTML(t[1])+'</div>'}
 let D=null,dLevel='mid',dBots=1;
+const DMATCH=101;
 const DLV={easy:'سهل',mid:'متوسط',hard:'صعب'};
 function dominoes(){clr();dMenu()}
 function dMenu(){
   clr();bar();
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>دومينو</b></div>
   <div class="hintbox"><div class="ic"><span class="dico">${halfHTML(6)}<span class="line"></span>${halfHTML(6)}</span></div><div>كل واحد بياخد ٧ أحجار. بتلعب حجر من إيدك على أي طرف من الطاولة بنفس الرقم. لو مفيش حجر ينفع، اسحب من المخزن لحد ما تلاقي حجر يلعب، ولو المخزن خلص عدّي دورك. اللي حجره يخلص الأول ياخد مجموع نقط اللي في إيد الباقي.</div></div>
-  <button class="btn" onclick="dNew(P.slice(),null,null)">👥 مع الشلة (${ar(P.length)} لاعبين)</button>
+  <button class="btn" onclick="dNew(P.slice(),P.map(_=>0),null)">👥 مع الشلة (${ar(P.length)} لاعبين)</button>
   <div class="box"><b>🤖 ضد الكمبيوتر</b>
     <p class="sub" style="margin:4px 0 10px;text-align:right;font-size:13px">اختار مستوى الكمبيوتر وعدد اللاعبين الآليين.</p>
     <div class="seg">${['easy','mid','hard'].map(k=>`<button class="btn ${k===dLevel?'':'gray'}" onclick="dLevel='${k}';dMenu()">${DLV[k]}</button>`).join('')}</div>
@@ -387,7 +390,7 @@ function dbar(){
   el.style.display='flex';
   el.innerHTML=D.players.map((p,i)=>`<div class="chip" style="background:${COLORS[i%COLORS.length]}">${p}<b>${ar(D.scores[i])}</b></div>`).join('');
 }
-function dAdd(i,n){if(D.scores)D.scores[i]+=n;else add(i,n);dbar()}
+function dAdd(i,n){D.scores[i]+=n;dbar()}
 function dNew(players,scores,bots,level){
   clr();
   const n=players.length,deck=[];
@@ -415,7 +418,8 @@ function dominoIntro(){
   <div class="box"><div class="pl"><b style="margin-right:auto">اللاعبين</b><span>${ar(D.players.length)}</span></div>
   <div class="pl"><b style="margin-right:auto">المخزن (الاستبن)</b><span>${ar(D.boneyard.length)} حجر</span></div>
   <div class="pl"><b style="margin-right:auto">الوضع</b><span>${bots?'ضد الكمبيوتر':'مع الشلة'}</span></div>
-  ${bots?`<div class="pl"><b style="margin-right:auto">مستوى الكمبيوتر</b><span>${DLV[D.level]||'متوسط'}</span></div>`:''}</div>
+  ${bots?`<div class="pl"><b style="margin-right:auto">مستوى الكمبيوتر</b><span>${DLV[D.level]||'متوسط'}</span></div>`:''}
+  <div class="pl"><b style="margin-right:auto">الماتش</b><span>لحد ${ar(DMATCH)} نقطة</span></div></div>
   <p class="sub">${D.note}</p>
   <button class="btn" onclick="dTurn()">يلا نلعب 🔁</button>`;
 }
@@ -424,7 +428,7 @@ function dTurn(){
   if(D.done)return;
   if(D.hands[D.turn].length===0)return dEnd(D.turn,'out');
   if(D.bots[D.turn])return dBotTurn();
-  if(D.scores)return dPlay();
+  if(D.bots.some(b=>b))return dPlay();
   passScreen(D.turn,'خبّي حجرك عن الباقي — دورك إنت',dPlay);
 }
 function boardHTML(){
@@ -441,6 +445,7 @@ function dPlay(){
   ${boardHTML()}
   <div class="meta"><span>دور: <b>${D.players[me]}</b></span><span>المخزن: ${ar(D.boneyard.length)}</span></div>
   ${D.note?`<p class="sub" style="font-size:13px;margin:4px 0">${D.note}</p>`:''}
+  <p class="sub" style="font-size:12px;margin:2px 0 0">الماتش لـ ${ar(DMATCH)} نقطة</p>
   <div class="hand">${h.map((t,i)=>tileHTML(t,(can(t)?'play':'dis')+(D.sel===i?' sel':''),can(t)?`onclick="dPick(${i})"`:'')).join('')}</div>
   ${playable===0?(D.boneyard.length?`<button class="btn" onclick="dDraw()">مفيش حجر ينفع… اسحب من المخزن</button>`:`<button class="btn alt" onclick="dPass()">مش عندك حجر… عدّي ⏭️</button>`):''}
   ${D.sel!==null?`<div class="box"><p class="center" style="margin:0 0 8px">تحط الحجر فين؟</p><div class="opts">
@@ -549,25 +554,45 @@ function dPass(){
 function dEnd(win,why){
   D.done=true;
   const pips=D.hands.map(h=>h.reduce((a,t)=>a+t[0]+t[1],0));
-  let line='';
+  let winners=[],total=0,head='';
   if(why==='out'){
-    const total=pips.reduce((a,v,i)=>a+(i===win?0:v),0);
-    dAdd(win,total);
-    line=`<b>${D.players[win]}</b> خلّص حجره! +${ar(total)} نقطة`;
+    winners=[win];
+    total=pips.reduce((a,v,i)=>a+(i===win?0:v),0);
+    head=`<b>${D.players[win]}</b> خلّص حجره!`;
   }else{
     const m=Math.min.apply(null,pips);
-    const ws=pips.map((v,i)=>v===m?i:-1).filter(i=>i>=0);
-    const total=pips.reduce((a,v,i)=>a+(ws.indexOf(i)>=0?0:v),0);
-    ws.forEach(i=>dAdd(i,total));
-    line=`اللعب اتقفل! أقل حجر عند <b>${ws.map(i=>D.players[i]).join(' و ')}</b> +${ar(total)} نقطة`;
+    winners=pips.map((v,i)=>v===m?i:-1).filter(i=>i>=0);
+    total=pips.reduce((a,v,i)=>a+(winners.indexOf(i)>=0?0:v),0);
+    head=`اللعب اتقفل! أقل حجر عند <b>${winners.map(i=>D.players[i]).join(' و ')}</b>`;
   }
-  beep(820,.25);vib(100);
+  winners.forEach(i=>dAdd(i,total));
+  const reached=D.scores.map((v,i)=>v>=DMATCH?i:-1).filter(i=>i>=0);
+  beep(reached.length?900:820,.25);vib(100);
+  if(reached.length)return dMatchEnd(reached[0],head,total,winners,pips);
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="dMenu()">⬅</button><b>دومينو</b></div>
   <h2>${why==='out'?'حجر خلص!':'اللعب اتقفل'}</h2>
-  <p class="center" style="font-size:18px">${line}</p>
+  <p class="center" style="font-size:18px">${head}</p>
+  <p class="center" style="font-size:15px;opacity:.9;margin-top:-6px">+${ar(total)} نقطة ${winners.length>1?'لكل واحد':''}</p>
+  <div class="box"><b>نتيجة الماتش</b>${dScoreTable()}</div>
   ${boardHTML()}
-  <div class="box">${D.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span><b style="margin-right:auto">${p}</b><span>${ar(pips[i])} في إيده${D.scores?' · '+ar(D.scores[i])+' نقطة':''}</span></div>`).join('')}</div>
-  <button class="btn" onclick="dNew(D.players.slice(),D.scores?D.scores.slice():null,D.bots.slice(),D.level)">🔁 جولة تانية</button>
+  <button class="btn" onclick="dNew(D.players.slice(),D.scores.slice(),D.bots.slice(),D.level)">الجولة اللي بعدها ▶</button>
+  <button class="btn alt" onclick="dMenu()">🎮 خيارات تانية</button>`;
+}
+function dScoreTable(){
+  return D.players.map((p,i)=>{
+    const pct=Math.max(0,Math.min(100,D.scores[i]/DMATCH*100));
+    return `<div class="pl"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span><b style="margin-right:auto">${p}</b><span style="font-variant-numeric:tabular-nums">${ar(D.scores[i])} / ${ar(DMATCH)}</span></div>
+    <div class="pbar"><i style="width:${pct}%;background:${COLORS[i%COLORS.length]}"></i></div>`;
+  }).join('');
+}
+function dMatchEnd(w,head,total,winners,pips){
+  app.innerHTML=`<div class="top"><button class="btn small gray" onclick="dMenu()">⬅</button><b>دومينو</b></div>
+  <div class="center" style="margin-top:10px"><div style="font-size:72px">🏆</div>
+  <h2>${D.players[w]} كسب الماتش!</h2>
+  <p class="sub">وصل ${ar(DMATCH)} نقطة</p></div>
+  <div class="box"><b>النتيجة النهائية</b>${dScoreTable()}</div>
+  ${boardHTML()}
+  <button class="btn" onclick="dNew(D.players.slice(),D.players.map(_=>0),D.bots.slice(),D.level)">🔁 ماتش جديد</button>
   <button class="btn alt" onclick="dMenu()">🎮 خيارات تانية</button>`;
 }
 
