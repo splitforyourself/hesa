@@ -84,6 +84,14 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .dt.sel{outline:3px solid #ff8a00;transform:translateY(-9px)}
 .dt.dis{filter:brightness(.7) saturate(.8)}
 .dt.play{cursor:pointer}
+.snk{position:relative;margin:0 auto;direction:ltr}
+.dt.sn{position:absolute;padding:0;box-sizing:border-box;flex-direction:row;overflow:hidden;border-radius:7px}
+.dt.sn.hz{width:70px;height:36px;flex-direction:row}
+.dt.sn.vt{width:36px;height:70px;flex-direction:column}
+.dt.sn .half{flex:1;width:auto;height:auto;padding:3px;align-self:stretch;min-width:0;min-height:0}
+.dt.sn .half i{width:6px;height:6px}
+.dt.sn.hz .line{width:2px;height:70%;margin:0}
+.dt.sn.vt .line{height:2px;width:70%;margin:0;align-self:center}
 .hand{display:flex;flex-wrap:nowrap;gap:5px;justify-content:center;align-items:flex-end;margin:14px -6px 10px;padding:14px 10px 12px;background:linear-gradient(180deg,#e8bb78 0%,#d4a362 45%,#b98a4a 100%);border-radius:10px 10px 16px 16px;overflow-x:auto;direction:ltr;box-shadow:inset 0 -9px 0 #a47638,inset 0 3px 0 #f2d29c,0 6px 12px #0009}
 .hand .dt{margin-bottom:4px}
 .hand::-webkit-scrollbar{height:0}
@@ -434,10 +442,45 @@ function dTurn(){
   if(D.bots.some(b=>b))return dPlay();
   passScreen(D.turn,'خبّي حجرك عن الباقي — دورك إنت',dPlay);
 }
+function snakeLayout(chain,W){
+  const L=70,S=36,items=[];
+  let row=0,dir=1,cur=0;
+  chain.forEach(t=>{
+    const dbl=t[0]===t[1];
+    const w=dbl?S:L;
+    const fits=dir>0?(cur+w+S<=W):(cur-w>=S);
+    if(!fits&&items.length){
+      const x=dir>0?cur:cur-S;
+      items.push({t:t,o:'v',x:x,row:row,turn:true,sw:false});
+      row++;dir=-dir;
+      cur=dir>0?x+S:x;
+      return;
+    }
+    if(dir>0){items.push({t:t,o:dbl?'v':'h',x:cur,row:row,dbl:dbl,sw:false});cur+=w}
+    else{cur-=w;items.push({t:t,o:dbl?'v':'h',x:cur,row:row,dbl:dbl,sw:!dbl})}
+  });
+  const hasD=[];items.forEach(i=>{if(i.dbl)hasD[i.row]=true});
+  const cy=[38];
+  for(let r=0;r<=row;r++)cy[r+1]=cy[r]+((hasD[r]||hasD[r+1])?70:48);
+  let mn=1e9,mx=-1e9,bt=0;
+  items.forEach(i=>{
+    if(i.turn)i.y=Math.round((cy[i.row]+cy[i.row+1])/2-35);
+    else i.y=i.o==='h'?cy[i.row]-18:cy[i.row]-35;
+    const w=i.o==='h'?L:S,h=i.o==='h'?S:L;
+    mn=Math.min(mn,i.x);mx=Math.max(mx,i.x+w);bt=Math.max(bt,i.y+h)});
+  const off=Math.round((W-(mx-mn))/2-mn);
+  return {items:items,off:off,h:Math.max(bt+12,200)};
+}
+function snTile(i,off){
+  const a=i.sw?i.t[1]:i.t[0],b=i.sw?i.t[0]:i.t[1];
+  return '<div class="dt sn '+(i.o==='h'?'hz':'vt')+'" style="left:'+(i.x+off)+'px;top:'+i.y+'px">'+halfHTML(a)+'<span class="line"></span>'+halfHTML(b)+'</div>';
+}
 function boardHTML(){
-  if(!D.chain.length)return `<div class="board"><span style="opacity:.6;font-size:14px">الطاولة فاضية — أول حجر هيبدأ</span></div>`;
+  if(!D.chain.length)return `<div class="board"><span style="opacity:.6;font-size:14px;color:#6b4d22;align-self:center">الطاولة فاضية — أول حجر هيبدأ</span></div>`;
+  const W=Math.max(250,Math.min(window.innerWidth,480)-50);
+  const lay=snakeLayout(D.chain,W);
   return `<div class="ends"><span>شمال ${ar(D.chain[0][0])}</span><span>يمين ${ar(D.chain[D.chain.length-1][1])}</span></div>
-  <div class="board">${D.chain.map(t=>tileHTML(t,'h')).join('')}</div>`;
+  <div class="board" style="display:block;padding:6px 8px"><div class="snk" style="width:${W}px;height:${lay.h}px">${lay.items.map(i=>snTile(i,lay.off)).join('')}</div></div>`;
 }
 function dPlay(){
   const me=D.turn,h=D.hands[me];
