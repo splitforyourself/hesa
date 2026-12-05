@@ -359,21 +359,27 @@ function fuseEnd(){
 const PIPS={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function halfHTML(v){let s='';for(let i=0;i<9;i++)s+='<i class="'+(PIPS[v].indexOf(i)>=0?'p':'')+'"></i>';return '<span class="half">'+s+'</span>'}
 function tileHTML(t,cls,attrs){return '<div class="dt '+(cls||'')+'" '+(attrs||'')+'>'+halfHTML(t[0])+'<span class="line"></span>'+halfHTML(t[1])+'</div>'}
-let D=null;
+let D=null,dLevel='mid',dBots=1;
+const DLV={easy:'سهل',mid:'متوسط',hard:'صعب'};
 function dominoes(){clr();dMenu()}
 function dMenu(){
   clr();bar();
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="menu()">⬅ القائمة</button><b>دومينو</b></div>
   <div class="hintbox"><div class="ic"><span class="dico">${halfHTML(6)}<span class="line"></span>${halfHTML(6)}</span></div><div>كل واحد بياخد ٧ أحجار. بتلعب حجر من إيدك على أي طرف من الطاولة بنفس الرقم. لو مفيش حجر ينفع، اسحب من المخزن لحد ما تلاقي حجر يلعب، ولو المخزن خلص عدّي دورك. اللي حجره يخلص الأول ياخد مجموع نقط اللي في إيد الباقي.</div></div>
   <button class="btn" onclick="dNew(P.slice(),null,null)">👥 مع الشلة (${ar(P.length)} لاعبين)</button>
-  <div class="box"><b>🤖 ضد الكمبيوتر</b><p class="sub" style="margin:4px 0 10px;text-align:right;font-size:13px">إنت ضد واحد أو أكتر من الكمبيوتر، على نفس الموبايل.</p>
-    <div class="seg">${[1,2,3].map(k=>`<button class="btn ${k===1?'':'gray'}" onclick="dNewBot(${k})">${ar(k)} كمبيوتر</button>`).join('')}</div></div>
+  <div class="box"><b>🤖 ضد الكمبيوتر</b>
+    <p class="sub" style="margin:4px 0 10px;text-align:right;font-size:13px">اختار مستوى الكمبيوتر وعدد اللاعبين الآليين.</p>
+    <div class="seg">${['easy','mid','hard'].map(k=>`<button class="btn ${k===dLevel?'':'gray'}" onclick="dLevel='${k}';dMenu()">${DLV[k]}</button>`).join('')}</div>
+    <div class="seg" style="margin-top:8px">${[1,2,3].map(k=>`<button class="btn ${k===dBots?'':'gray'}" onclick="dBots=${k};dMenu()">${ar(k)} كمبيوتر</button>`).join('')}</div>
+    <p class="sub" style="margin:10px 0 0;text-align:right;font-size:12px">${dLevel==='easy'?'سهل: بيلعب أي حجر ينفع من غير تفكير.':dLevel==='hard'?'صعب: بيحسب الطوب اللي اتلعبت، ويسدّ عليك، ويحافظ على خياراته.':'متوسط: بيلعب الدوبل والحجر الكبير، وبيختار الطرف اللي يفيده.'}</p>
+    <button class="btn" style="margin-top:10px" onclick="dNewBot(dBots,dLevel)">ابدأ ضد الكمبيوتر ▶</button>
+  </div>
   <p class="sub" style="font-size:13px">نقط وضع الكمبيوتر لوحدها، مش بتتحسب على الشريط.</p>`;
 }
-function dNewBot(k){
+function dNewBot(k,level){
   const names=['كمبيوتر ١','كمبيوتر ٢','كمبيوتر ٣'].slice(0,k);
   const players=[(P[0]||'إنت')].concat(names);
-  dNew(players,players.map(_=>0),[false].concat(names.map(_=>true)));
+  dNew(players,players.map(_=>0),[false].concat(names.map(_=>true)),level||dLevel);
 }
 function dbar(){
   const el=$('#bar');
@@ -382,12 +388,12 @@ function dbar(){
   el.innerHTML=D.players.map((p,i)=>`<div class="chip" style="background:${COLORS[i%COLORS.length]}">${p}<b>${ar(D.scores[i])}</b></div>`).join('');
 }
 function dAdd(i,n){if(D.scores)D.scores[i]+=n;else add(i,n);dbar()}
-function dNew(players,scores,bots){
+function dNew(players,scores,bots,level){
   clr();
   const n=players.length,deck=[];
   for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)deck.push([a,b]);
   const sh=shuffle(deck);
-  D={players:players,scores:scores?scores.slice():null,bots:bots?bots.slice():players.map(_=>false),hands:[],boneyard:[],chain:[],turn:0,passes:0,done:false,sel:null,note:''};
+  D={players:players,scores:scores?scores.slice():null,bots:bots?bots.slice():players.map(_=>false),level:level||'mid',hands:[],boneyard:[],chain:[],turn:0,passes:0,done:false,sel:null,note:''};
   for(let i=0;i<n;i++){D.hands.push([]);for(let k=0;k<7;k++)D.hands[i].push(sh.pop())}
   D.boneyard=sh;
   D.hands=D.hands.map(h=>h.slice().sort((x,y)=>(y[0]+y[1])-(x[0]+x[1])));
@@ -408,7 +414,8 @@ function dominoIntro(){
   app.innerHTML=`<div class="top"><button class="btn small gray" onclick="dMenu()">⬅</button><b>دومينو</b></div>
   <div class="box"><div class="pl"><b style="margin-right:auto">اللاعبين</b><span>${ar(D.players.length)}</span></div>
   <div class="pl"><b style="margin-right:auto">المخزن (الاستبن)</b><span>${ar(D.boneyard.length)} حجر</span></div>
-  <div class="pl"><b style="margin-right:auto">الوضع</b><span>${bots?'ضد الكمبيوتر':'مع الشلة'}</span></div></div>
+  <div class="pl"><b style="margin-right:auto">الوضع</b><span>${bots?'ضد الكمبيوتر':'مع الشلة'}</span></div>
+  ${bots?`<div class="pl"><b style="margin-right:auto">مستوى الكمبيوتر</b><span>${DLV[D.level]||'متوسط'}</span></div>`:''}</div>
   <p class="sub">${D.note}</p>
   <button class="btn" onclick="dTurn()">يلا نلعب 🔁</button>`;
 }
@@ -449,30 +456,60 @@ function dBotTurn(){
   <div class="box center" style="margin-top:14px"><div style="font-size:40px">🤖</div><p class="sub" style="margin:6px 0 0">بيفكّر…</p></div>`;
   tm=setTimeout(dBotMove,650+Math.random()*450);
 }
-function dBotMove(){
-  const me=D.turn,h=D.hands[me];
+function dLegal(){
+  const h=D.hands[D.turn];
   const L=D.chain.length?D.chain[0][0]:null,R=D.chain.length?D.chain[D.chain.length-1][1]:null;
-  const fits=t=>D.chain.length===0||t[0]===L||t[1]===L||t[0]===R||t[1]===R;
-  const opts=[];h.forEach((t,i)=>{if(fits(t))opts.push(i)});
-  if(!opts.length){if(D.boneyard.length)return dDraw();return dPass()}
-  let best=opts[0],bestScore=-1e9;
-  opts.forEach(i=>{
-    const t=h[i];
-    const dbl=t[0]===t[1]?8:0;
-    const sc=dbl+t[0]+t[1]+Math.random()*1.5;
-    if(sc>bestScore){bestScore=sc;best=i}
-  });
-  const t=h[best];
-  let side='first';
-  if(D.chain.length){
+  const out=[];
+  h.forEach((t,i)=>{
+    if(D.chain.length===0){out.push({i:i,side:'first',nl:t[0],nr:t[1],t:t});return}
     const okL=t[0]===L||t[1]===L,okR=t[0]===R||t[1]===R;
-    if(okL&&okR&&L!==R){
-      const newL=t[0]===L?t[1]:t[0],newR=t[0]===R?t[1]:t[0];
-      const cnt=v=>h.filter(x=>x!==t&&(x[0]===v||x[1]===v)).length;
-      side=cnt(newR)>=cnt(newL)?'right':'left';
-    }else side=okL?'left':'right';
-  }
-  dPlace(best,side);
+    if(okL)out.push({i:i,side:'left',nl:(t[0]===L?t[1]:t[0]),nr:R,t:t});
+    if(okR&&(!okL||L!==R))out.push({i:i,side:'right',nl:L,nr:(t[0]===R?t[1]:t[0]),t:t});
+  });
+  return out;
+}
+function dMidPick(legal){
+  let best=legal[0],bs=-1e9;
+  legal.forEach(m=>{
+    const t=m.t;
+    const sc=(t[0]===t[1]?8:0)+t[0]+t[1]+Math.random()*1.5;
+    if(sc>bs){bs=sc;best=m}
+  });
+  return best;
+}
+function dHardPick(legal){
+  const h=D.hands[D.turn];
+  const key=t=>Math.min(t[0],t[1])+''+Math.max(t[0],t[1]);
+  const used=new Set(D.chain.map(key));
+  h.forEach(t=>used.add(key(t)));
+  const unseen=[];
+  for(let a=0;a<=6;a++)for(let b=a;b<=6;b++){if(!used.has(a+''+b))unseen.push([a,b])}
+  const cnt=(tiles,v)=>tiles.reduce((n,t)=>n+((t[0]===v||t[1]===v)?1:0),0);
+  let best=legal[0],bs=-1e9;
+  legal.forEach(m=>{
+    const t=m.t,rest=h.filter(x=>x!==t);
+    let sc=0;
+    const mine=cnt(rest,m.nl)+cnt(rest,m.nr);
+    sc+=3.0*mine;
+    sc-=2.2*(cnt(unseen,m.nl)+cnt(unseen,m.nr));
+    sc+=1.0*(t[0]+t[1]);
+    if(t[0]===t[1])sc+=2.5;
+    if(rest.length===0)sc+=1000;
+    if(rest.length>0&&mine===0)sc-=6;
+    if(rest.length===1&&mine===0)sc-=20;
+    sc+=Math.random()*0.8;
+    if(sc>bs){bs=sc;best=m}
+  });
+  return best;
+}
+function dBotMove(){
+  const legal=dLegal();
+  if(!legal.length){if(D.boneyard.length)return dDraw();return dPass()}
+  let mv;
+  if(D.level==='easy')mv=legal[Math.floor(Math.random()*legal.length)];
+  else if(D.level==='hard')mv=dHardPick(legal);
+  else mv=dMidPick(legal);
+  dPlace(mv.i,mv.side);
 }
 function dPick(i){
   const t=D.hands[D.turn][i];
@@ -530,7 +567,7 @@ function dEnd(win,why){
   <p class="center" style="font-size:18px">${line}</p>
   ${boardHTML()}
   <div class="box">${D.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span><b style="margin-right:auto">${p}</b><span>${ar(pips[i])} في إيده${D.scores?' · '+ar(D.scores[i])+' نقطة':''}</span></div>`).join('')}</div>
-  <button class="btn" onclick="dNew(D.players.slice(),D.scores?D.scores.slice():null,D.bots.slice())">🔁 جولة تانية</button>
+  <button class="btn" onclick="dNew(D.players.slice(),D.scores?D.scores.slice():null,D.bots.slice(),D.level)">🔁 جولة تانية</button>
   <button class="btn alt" onclick="dMenu()">🎮 خيارات تانية</button>`;
 }
 
