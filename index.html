@@ -84,7 +84,8 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .dt.sel{outline:3px solid #ff8a00;transform:translateY(-9px)}
 .dt.dis{filter:brightness(.7) saturate(.8)}
 .dt.play{cursor:pointer}
-.snk{position:relative;margin:0 auto;direction:ltr}
+.snk{position:relative;margin:0 auto;direction:ltr;overflow:hidden}
+.snkin{position:relative}
 .dt.sn{position:absolute;padding:0;box-sizing:border-box;flex-direction:row;overflow:hidden;border-radius:7px}
 .dt.sn.hz{width:70px;height:36px;flex-direction:row}
 .dt.sn.vt{width:36px;height:70px;flex-direction:column}
@@ -92,7 +93,7 @@ input.nm{flex:1;font-size:18px;padding:10px;border-radius:12px;border:0;font-fam
 .dt.sn .half i{width:6px;height:6px}
 .dt.sn.hz .line{width:2px;height:70%;margin:0}
 .dt.sn.vt .line{height:2px;width:70%;margin:0;align-self:center}
-.hand{display:flex;flex-wrap:nowrap;gap:5px;justify-content:center;align-items:flex-end;margin:14px -6px 10px;padding:14px 10px 12px;background:linear-gradient(180deg,#e8bb78 0%,#d4a362 45%,#b98a4a 100%);border-radius:10px 10px 16px 16px;overflow-x:auto;direction:ltr;box-shadow:inset 0 -9px 0 #a47638,inset 0 3px 0 #f2d29c,0 6px 12px #0009}
+.hand{display:flex;flex-wrap:nowrap;gap:5px;justify-content:safe center;align-items:flex-end;margin:14px -6px 10px;padding:14px 10px 12px;background:linear-gradient(180deg,#e8bb78 0%,#d4a362 45%,#b98a4a 100%);border-radius:10px 10px 16px 16px;overflow-x:auto;direction:ltr;box-shadow:inset 0 -9px 0 #a47638,inset 0 3px 0 #f2d29c,0 6px 12px #0009}
 .hand .dt{margin-bottom:4px}
 .hand::-webkit-scrollbar{height:0}
 .ends{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin:2px 4px;direction:ltr}
@@ -407,7 +408,7 @@ function dNew(players,scores,bots,level){
   const n=players.length,deck=[];
   for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)deck.push([a,b]);
   const sh=shuffle(deck);
-  D={players:players,scores:scores?scores.slice():null,bots:bots?bots.slice():players.map(_=>false),level:level||'mid',hands:[],boneyard:[],chain:[],turn:0,passes:0,done:false,sel:null,note:''};
+  D={players:players,scores:scores?scores.slice():null,bots:bots?bots.slice():players.map(_=>false),level:level||'mid',hands:[],boneyard:[],chain:[],open:0,turn:0,passes:0,done:false,sel:null,note:''};
   for(let i=0;i<n;i++){D.hands.push([]);for(let k=0;k<7;k++)D.hands[i].push(sh.pop())}
   D.boneyard=sh;
   D.hands=D.hands.map(h=>h.slice().sort((x,y)=>(y[0]+y[1])-(x[0]+x[1])));
@@ -419,7 +420,7 @@ function dNew(players,scores,bots,level){
   }
   D.turn=bi;
   const dbl=D.hands[bi].filter(t=>t[0]===t[1]).sort((x,y)=>y[0]-x[0])[0];
-  if(dbl){D.hands[bi]=D.hands[bi].filter(t=>t!==dbl);D.chain=[dbl];D.turn=(bi+1)%n;D.note=players[bi]+' بدأ بالدوبل '+ar(dbl[0])+'/'+ar(dbl[0])}
+  if(dbl){D.hands[bi]=D.hands[bi].filter(t=>t!==dbl);D.chain=[dbl];D.open=0;D.turn=(bi+1)%n;D.note=players[bi]+' بدأ بالدوبل '+ar(dbl[0])+'/'+ar(dbl[0])}
   else D.note=players[bi]+' هيبدأ اللعب';
   dbar();dominoIntro();
 }
@@ -442,45 +443,59 @@ function dTurn(){
   if(D.bots.some(b=>b))return dPlay();
   passScreen(D.turn,'خبّي حجرك عن الباقي — دورك إنت',dPlay);
 }
-function snakeLayout(chain,W){
-  const L=70,S=36,items=[];
-  let row=0,dir=1,cur=0;
-  chain.forEach(t=>{
-    const dbl=t[0]===t[1];
-    const w=dbl?S:L;
-    const fits=dir>0?(cur+w+S<=W):(cur-w>=S);
-    if(!fits&&items.length){
-      const x=dir>0?cur:cur-S;
-      items.push({t:t,o:'v',x:x,row:row,turn:true,sw:false});
-      row++;dir=-dir;
-      cur=dir>0?x+S:x;
-      return;
+const DROW=72,DTL=70,DTS=36,DY0=190;
+function snakeLayout(chain,W,open){
+  const n=chain.length;
+  if(!n)return {items:[],h:240};
+  const S=DTS,L=DTL,ROW=DROW;
+  open=(open==null||open<0||open>=n)?0:open;
+  const items=new Array(n);
+  const cyOf=r=>DY0+r*ROW;
+  const t0=chain[open],w0=(t0[0]===t0[1])?S:L;
+  const x0=Math.round((W-w0)/2);
+  items[open]={o:w0===S?'v':'h',x:x0,row:0,y:(w0===S?cyOf(0)-35:cyOf(0)-18)};
+  let cur=x0+w0,row=0,dir=1,pTop=items[open].y,pBot=items[open].y+(w0===S?L:S);
+  for(let i=open+1;i<n;i++){
+    const t=chain[i],dbl=t[0]===t[1],w=dbl?S:L,cy=cyOf(row);
+    if(dir>0){
+      if(cur+w<=W){items[i]={o:dbl?'v':'h',x:cur,row:row,y:dbl?cy-35:cy-18};cur+=w}
+      else{const tx=Math.max(0,cur-S);items[i]={o:'v',x:tx,row:row,y:pBot,turn:1,dn:1};row++;dir=-1;cur=tx}
+    }else{
+      if(cur-w>=0){cur-=w;items[i]={o:dbl?'v':'h',x:cur,row:row,y:dbl?cy-35:cy-18}}
+      else{items[i]={o:'v',x:cur,row:row,y:pBot,turn:1,dn:1};row++;dir=1;cur=cur+S}
     }
-    if(dir>0){items.push({t:t,o:dbl?'v':'h',x:cur,row:row,dbl:dbl,sw:false});cur+=w}
-    else{cur-=w;items.push({t:t,o:dbl?'v':'h',x:cur,row:row,dbl:dbl,sw:!dbl})}
-  });
-  const hasD=[];items.forEach(i=>{if(i.dbl)hasD[i.row]=true});
-  const cy=[38];
-  for(let r=0;r<=row;r++)cy[r+1]=cy[r]+((hasD[r]||hasD[r+1])?70:48);
-  let mn=1e9,mx=-1e9,bt=0;
-  items.forEach(i=>{
-    if(i.turn)i.y=Math.round((cy[i.row]+cy[i.row+1])/2-35);
-    else i.y=i.o==='h'?cy[i.row]-18:cy[i.row]-35;
-    const w=i.o==='h'?L:S,h=i.o==='h'?S:L;
-    mn=Math.min(mn,i.x);mx=Math.max(mx,i.x+w);bt=Math.max(bt,i.y+h)});
-  const off=Math.round((W-(mx-mn))/2-mn);
-  return {items:items,off:off,h:Math.max(bt+12,200)};
+    const it=items[i];pTop=it.y;pBot=it.y+(it.o==='h'?S:L);
+  }
+  cur=x0;row=0;dir=-1;pTop=items[open].y;pBot=items[open].y+(w0===S?L:S);
+  for(let i=open-1;i>=0;i--){
+    const t=chain[i],dbl=t[0]===t[1],w=dbl?S:L,cy=cyOf(row);
+    if(dir<0){
+      if(cur-w>=0){cur-=w;items[i]={o:dbl?'v':'h',x:cur,row:row,y:dbl?cy-35:cy-18}}
+      else{items[i]={o:'v',x:cur,row:row,y:pTop-L,turn:1,up:1};row--;dir=1;cur=cur+S}
+    }else{
+      if(cur+w<=W){items[i]={o:dbl?'v':'h',x:cur,row:row,y:dbl?cy-35:cy-18};cur+=w}
+      else{const tx=Math.max(0,cur-S);items[i]={o:'v',x:tx,row:row,y:pTop-L,turn:1,up:1};row--;dir=-1;cur=tx}
+    }
+    const it=items[i];pTop=it.y;pBot=it.y+(it.o==='h'?S:L);
+  }
+  let minY=1e9,maxY=-1e9;
+  items.forEach(it=>{const h=(it.o==='h')?S:L;minY=Math.min(minY,it.y);maxY=Math.max(maxY,it.y+h)});
+  const shift=minY<8?8-minY:0;
+  if(shift)items.forEach(it=>it.y+=shift);
+  return {items:items,h:Math.max(240,Math.round(maxY+shift+14))};
 }
-function snTile(i,off){
-  const a=i.sw?i.t[1]:i.t[0],b=i.sw?i.t[0]:i.t[1];
-  return '<div class="dt sn '+(i.o==='h'?'hz':'vt')+'" style="left:'+(i.x+off)+'px;top:'+i.y+'px">'+halfHTML(a)+'<span class="line"></span>'+halfHTML(b)+'</div>';
+function snTile(it){
+  const t=it.t;
+  return '<div class="dt sn '+(it.o==='h'?'hz':'vt')+'" style="left:'+it.x+'px;top:'+it.y+'px">'+halfHTML(t[0])+'<span class="line"></span>'+halfHTML(t[1])+'</div>';
 }
 function boardHTML(){
   if(!D.chain.length)return `<div class="board"><span style="opacity:.6;font-size:14px;color:#6b4d22;align-self:center">الطاولة فاضية — أول حجر هيبدأ</span></div>`;
-  const W=Math.max(250,Math.min(window.innerWidth,480)-50);
-  const lay=snakeLayout(D.chain,W);
+  const W=Math.max(240,Math.min(window.innerWidth,480)-50);
+  const lay=snakeLayout(D.chain,W,D.open);
+  lay.items.forEach((it,i)=>{it.t=D.chain[i]});
+  const MAXH=440, k=lay.h>MAXH?MAXH/lay.h:1, hh=Math.round(lay.h*k);
   return `<div class="ends"><span>شمال ${ar(D.chain[0][0])}</span><span>يمين ${ar(D.chain[D.chain.length-1][1])}</span></div>
-  <div class="board" style="display:block;padding:6px 8px"><div class="snk" style="width:${W}px;height:${lay.h}px">${lay.items.map(i=>snTile(i,lay.off)).join('')}</div></div>`;
+  <div class="board" style="display:block;padding:8px"><div class="snk" style="width:${W}px;height:${hh}px"><div class="snkin" style="width:${W}px;height:${lay.h}px;transform:scale(${k});transform-origin:top center">${lay.items.map(snTile).join('')}</div></div></div>`;
 }
 function dPlay(){
   const me=D.turn,h=D.hands[me];
@@ -572,8 +587,8 @@ function dPick(i){
 }
 function dPlace(i,side){
   const t=D.hands[D.turn].splice(i,1)[0];D.sel=null;D.note='';
-  if(side==='first'||D.chain.length===0){D.chain=[t]}
-  else if(side==='left'){const L=D.chain[0][0];D.chain.unshift(t[1]===L?[t[0],t[1]]:[t[1],t[0]])}
+  if(side==='first'||D.chain.length===0){D.chain=[t];D.open=0}
+  else if(side==='left'){const L=D.chain[0][0];D.chain.unshift(t[1]===L?[t[0],t[1]]:[t[1],t[0]]);D.open=(D.open||0)+1}
   else{const R=D.chain[D.chain.length-1][1];D.chain.push(t[0]===R?[t[0],t[1]]:[t[1],t[0]])}
   beep(680,.08);vib(25);
   if(D.hands[D.turn].length===0)return dEnd(D.turn,'out');
